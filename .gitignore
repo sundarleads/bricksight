@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Front end
+node_modules/
+frontend/dist/
+app/static/
+
+# Databricks
+.databricks/
+
+# Local settings and secrets
+.env
+*.local
+
+# Operating system
+.DS_Store
+
+# Client workspace list (see config/workspaces.example.yml)
+config/workspaces.yml
+
+# TypeScript build cache
+*.tsbuildinfo

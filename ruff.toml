@@ -1,0 +1,16 @@
+# Python lint and format rules.
+line-length = 130
+target-version = "py311"
+src = ["app", "tests", "scripts"]
+
+[lint]
+# Errors, imports, bugs, naming, security (bandit rules), simple style.
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "C4", "PIE", "RET", "SIM", "BLE"]
+# An if-else block is often easier to read than a long one-line if.
+ignore = ["SIM108"]
+
+[lint.per-file-ignores]
+# Tests use assert and fake secret values.
+"tests/**" = ["S101", "S105", "S106"]
+# Data tables are easier to read on one line.
+"scripts/make_mock_data.py" = ["E501"]

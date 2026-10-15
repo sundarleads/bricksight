@@ -1,0 +1,130 @@
+# Bricksight: Databricks Asset Bundle for the read-only workspace admin app.
+# Deploy: python scripts/deploy.py --profile <profile> (target prod is the default).
+# The script keeps workspace values in .databricks/bundle/<target>/variable-overrides.json.
+# user_api_scopes is the set of on-behalf-of-user scopes (see the list below).
+# An app variable must not be empty, so "not set" is the word none.
+
+bundle:
+  name: bricksight
+
+# One admin-only deploy folder, so every workspace admin can see and fix the deployment.
+workspace:
+  root_path: /Workspace/Admins/bricksight/${bundle.target}
+
+# Applies to every resource and to the deploy folder. The bundle sets exactly this list.
+permissions:
+  - group_name: admins
+    level: CAN_MANAGE
+
+# app/static is the front end build. Git ignores it, so include it in the upload.
+sync:
+  include:
+    - app/static/**
+  exclude:
+    - frontend/**
+    - tests/**
+
+variables:
+  app_name:
+    description: "App name: lowercase letters, digits and hyphens; 30 characters or less"
+    default: bricksight-${workspace.current_user.domain_friendly_name}
+  brand_label:
+    description: "Text under the product name in the header"
+    default: "Kyndryl accelerator for Databricks"
+  use_mock_data:
+    description: "true: show synthetic Agency A data. false: read the workspace"
+    default: "false"
+  cache_seconds:
+    description: "Reuse window for a read, in seconds. Nothing runs on a timer"
+    default: "60"
+  workspace_label:
+    description: "Name of this workspace on the page. The deploy script takes it from config/workspaces.yml. none: the first part of the workspace URL"
+    default: "none"
+  display_time_zone:
+    description: "IANA time zone for all times on the page, for example Asia/Singapore or UTC"
+    default: "UTC"
+  workspace_links:
+    description: 'Other workspaces for the Workspace menu, as JSON: [{"name": "agency-a-prod", "url": "https://..."}]'
+    default: "[]"
+  workspace_names:
+    description: 'Workspace ID to name, as JSON: {"1234567890": "agency-a-prod"}. The deploy script fills it from config/workspaces.yml'
+    default: "{}"
+  serverless_interactive_id:
+    description: "ID of 'Default interactive compute' (notebooks). none: the tile asks for it"
+    default: "none"
+  serverless_automated_id:
+    description: "ID of 'Default automated compute' (jobs and pipelines). none: the tile asks for it"
+    default: "none"
+  uc_sql_warehouse_id:
+    description: "SQL warehouse ID for the Unity Catalog reads that apps cannot do through the API (spec 5.2). none: off. The deploy script asks for it, with this value as the default"
+    # Default for the first workspace. Give another ID when the deploy script asks, or none.
+    default: "a59984df2f4473d9"
+  usage_policy_id:
+    description: "Serverless usage policy for the app compute. Its tags (app = bricksight) go on each usage record in system.billing.usage, for cost tracking. The deploy script asks for it, with this value as the default"
+    # Default for the first workspace. Give another ID when the deploy script asks. Needs CLI 0.283.0 or later.
+    default: "831917a5-0fb1-418b-831e-3fb2a82d2fed"
+
+resources:
+  apps:
+    bricksight:
+      name: ${var.app_name}
+      description: "Bricksight: read-only workspace admin view"
+      source_code_path: ./app
+      # The policy tags the app compute usage with app = bricksight, for cost tracking.
+      usage_policy_id: ${var.usage_policy_id}
+      # On-behalf-of-user scopes: the app reads as the logged-in user. The app code only reads.
+      user_api_scopes:
+        - catalog.catalogs
+        - catalog.schemas
+        - catalog.tables
+        - catalog.connections
+        - ai-gateway # AI Gateway services on the Unity Catalog tab
+        - sql # SQL warehouse reads (SELECT only) of system.information_schema
+        - vector-search # AI Search indexes as the user
+      config:
+        command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+        env:
+          - name: BRAND_LABEL
+            value: ${var.brand_label}
+          - name: USE_MOCK_DATA
+            value: ${var.use_mock_data}
+          - name: CACHE_SECONDS
+            value: ${var.cache_seconds}
+          - name: SERVERLESS_INTERACTIVE_ID
+            value: ${var.serverless_interactive_id}
+          - name: SERVERLESS_AUTOMATED_ID
+            value: ${var.serverless_automated_id}
+          - name: DISPLAY_TIME_ZONE
+            value: ${var.display_time_zone}
+          - name: WORKSPACE_LABEL
+            value: ${var.workspace_label}
+          - name: WORKSPACE_LINKS
+            value: ${var.workspace_links}
+          - name: WORKSPACE_NAMES
+            value: ${var.workspace_names}
+          - name: UC_SQL_WAREHOUSE_ID
+            value: ${var.uc_sql_warehouse_id}
+      # Only the admins group can open the app (CAN_MANAGE from the top-level permissions).
+
+targets:
+  # Development copy that does not touch the live app. Each developer gets their own folder.
+  dev:
+    mode: development
+    workspace:
+      root_path: /Workspace/Admins/bricksight/${bundle.target}-${workspace.current_user.short_name}
+
+  # Synthetic sample data.
+  demo:
+    mode: development
+    workspace:
+      root_path: /Workspace/Admins/bricksight/${bundle.target}-${workspace.current_user.short_name}
+    variables:
+      app_name: bricksight-demo
+      use_mock_data: "true"
+
+  # The live app in each workspace. Select the workspace with the CLI profile.
+  prod:
+    mode: production
+    default: true
+    variables:
+      app_name: bricksight

@@ -1,0 +1,22 @@
+# Bricksight: your workspaces, for the Workspace menu.
+#
+# 1. Copy this file to config/workspaces.yml (Git ignores that file, so client URLs stay private).
+# 2. Add one entry for each workspace where Bricksight is deployed.
+# 3. Run the deploy script. For each other workspace it finds the URL of its Bricksight app,
+#    with your CLI login for that workspace URL, and puts the link in the Workspace menu.
+#
+# The entry whose url is the workspace you deploy to gives the name on the page.
+#
+# Fields:
+#   name     Name on the page and in the Workspace menu (required)
+#   url      Workspace URL, as in the browser (required)
+#   app      Name of the Bricksight app there (optional; default "bricksight")
+#   profile  CLI profile for that workspace (optional; default: the first profile with this url)
+
+workspaces:
+  - name: Agency A dev
+    url: https://dbc-11111111-aaaa.cloud.databricks.com
+    app: bricksight-dev
+
+  - name: Agency A prod
+    url: https://dbc-22222222-bbbb.cloud.databricks.com

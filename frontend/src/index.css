@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* Colours and fonts from the approved mockup (docs/mockup.html). */
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-page: #f4f5fa;
+  --color-ink: #16192c;
+  --color-muted: #5a5e78;
+  --color-line: #e3e5ef;
+  --color-line-soft: #eef0f6;
+  --color-head: #fafafd;
+
+  --color-navy: #1c1846;
+  --color-navy-2: #2a2560;
+  --color-navy-line: #4b4590;
+  --color-lilac: #c9c3ff;
+  --color-violet: #7b61ff;
+
+  --color-ok-bg: #ddf5ec;
+  --color-ok: #0b5a45;
+  --color-ok-strong: #0b6e55;
+  --color-warn-bg: #fff1d6;
+  --color-warn: #6b4500;
+  --color-bad-bg: #fde4e8;
+  --color-bad: #9b1c3c;
+  --color-grey-bg: #ecedf3;
+  --color-grey: #4a4e66;
+
+  --color-identity: #6246ea;
+  --color-compute: #0a7c6e;
+  --color-jobs: #c0521c;
+  --color-secrets: #c2255c;
+  --color-settings: #2f4a61;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}

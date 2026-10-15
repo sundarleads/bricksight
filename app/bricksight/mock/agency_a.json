@@ -1,0 +1,7260 @@
+{
+ "base_time": 1792022400000,
+ "workspace_name": "agency-a-prod",
+ "other_workspaces": [
+  "agency-a-dev",
+  "agency-b-prod"
+ ],
+ "calls": {
+  "me": 8,
+  "identity": 22,
+  "compute": 9,
+  "jobs": 31,
+  "secrets": 12,
+  "ai": 24,
+  "settings": 16,
+  "uc": 72
+ },
+ "workspace_ids": {
+  "3141592653589793": "agency-a-prod",
+  "2718281828459045": "agency-a-dev",
+  "1618033988749894": "agency-a-analytics",
+  "1414213562373095": "agency-b-prod"
+ },
+ "sections": {
+  "me": {
+   "user_name": "alex.t@agency-a.example",
+   "display_name": "Alex Tan",
+   "first_name": "Alex",
+   "groups": [
+    "admins",
+    "data-eng"
+   ],
+   "entitlements": [
+    "allow-cluster-create",
+    "databricks-sql-access",
+    "workspace-access"
+   ],
+   "roles": {
+    "workspace_admin": true,
+    "metastore_admin": false,
+    "can_create_catalogs": true
+   },
+   "catalogs_owned": 2,
+   "tokens": [
+    {
+     "comment": "CLI",
+     "expiry_time": 1794268800000
+    }
+   ],
+   "notes": []
+  },
+  "identity": {
+   "service_principals": [
+    {
+     "id": "5000",
+     "application_id": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "display_name": "sp-ingest",
+     "active": true,
+     "groups": [
+      "etl-runners"
+     ],
+     "entitlements": [
+      "workspace-access"
+     ],
+     "secrets": [
+      {
+       "id": "s-895d",
+       "create_time": 1760227200000,
+       "expire_time": 1792800000000
+      },
+      {
+       "id": "s-33cc",
+       "create_time": 1788220800000,
+       "expire_time": 1835222400000
+      }
+     ]
+    },
+    {
+     "id": "5001",
+     "application_id": "c425769d-0c02-5bac-8a00-ea493977fbe7",
+     "display_name": "sp-dashboards",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ],
+     "secrets": [
+      {
+       "id": "s-18f0",
+       "create_time": 1762041600000,
+       "expire_time": 1793577600000
+      },
+      {
+       "id": "s-1f05",
+       "create_time": 1791158400000,
+       "expire_time": 1843862400000
+      }
+     ]
+    },
+    {
+     "id": "5002",
+     "application_id": "c6d31e4c-b4bc-5a3c-b0b7-fbffcc5e565d",
+     "display_name": "sp-serving",
+     "active": true,
+     "groups": [],
+     "entitlements": [
+      "workspace-access"
+     ],
+     "secrets": [
+      {
+       "id": "s-cbab",
+       "create_time": 1773446400000,
+       "expire_time": 1804982400000
+      }
+     ]
+    },
+    {
+     "id": "5003",
+     "application_id": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "display_name": "sp-dq-checks",
+     "active": true,
+     "groups": [
+      "etl-runners"
+     ],
+     "entitlements": [
+      "workspace-access"
+     ],
+     "secrets": [
+      {
+       "id": "s-d2d9",
+       "create_time": 1782777600000,
+       "expire_time": 1814313600000
+      }
+     ]
+    },
+    {
+     "id": "5004",
+     "application_id": "e882fb70-d0d0-5d3c-b471-a0d34d90d6d8",
+     "display_name": "sp-old-export",
+     "active": true,
+     "groups": [],
+     "entitlements": [
+      "workspace-access"
+     ],
+     "secrets": []
+    }
+   ],
+   "groups": [
+    {
+     "id": "7000",
+     "display_name": "admins",
+     "members": [
+      {
+       "type": "user",
+       "name": "alex.t@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "mei.c@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "raj.t@agency-a.example"
+      }
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "7001",
+     "display_name": "data-eng",
+     "members": [
+      {
+       "type": "user",
+       "name": "aisha.r@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "hana.l@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "kumar.n@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "nadia.d@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "qi.r@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "tan.k@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "zara.n@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "chandra.d@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "irene.k@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "leo.l@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "oscar.n@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "alex.t@agency-a.example"
+      }
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "7002",
+     "display_name": "bi-team",
+     "members": [
+      {
+       "type": "user",
+       "name": "chen.w@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "gopal.s@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "jia.h@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "mei.c@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "priya.y@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "sara.w@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "vik.s@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "yusuf.h@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "bella.c@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "eric.y@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "hari.w@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "kai.s@agency-a.example"
+      },
+      {
+       "type": "service_principal",
+       "name": "c425769d-0c02-5bac-8a00-ea493977fbe7"
+      }
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "7003",
+     "display_name": "analysts",
+     "members": [
+      {
+       "type": "user",
+       "name": "ben.t@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "farah.p@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "ivan.m@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "lina.b@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "omar.g@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "raj.t@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "uma.p@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "xin.m@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "amir.b@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "dina.g@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "guo.t@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "jon.p@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "maya.m@agency-a.example"
+      },
+      {
+       "type": "user",
+       "name": "paul.b@agency-a.example"
+      }
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "7004",
+     "display_name": "agency-a-viewers",
+     "members": [],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "7005",
+     "display_name": "etl-runners",
+     "members": [
+      {
+       "type": "service_principal",
+       "name": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67"
+      },
+      {
+       "type": "service_principal",
+       "name": "660aa04b-4a48-56ca-b493-116c7a8edb68"
+      }
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    }
+   ],
+   "users": [
+    {
+     "id": "1000",
+     "user_name": "aisha.r@agency-a.example",
+     "display_name": "Aisha R.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1001",
+     "user_name": "ben.t@agency-a.example",
+     "display_name": "Ben T.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1002",
+     "user_name": "chen.w@agency-a.example",
+     "display_name": "Chen W.",
+     "active": false,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1003",
+     "user_name": "dev.k@agency-a.example",
+     "display_name": "Dev K.",
+     "active": true,
+     "groups": [],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "999",
+     "user_name": "alex.t@agency-a.example",
+     "display_name": "Alex Tan",
+     "active": true,
+     "groups": [
+      "admins",
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1004",
+     "user_name": "farah.p@agency-a.example",
+     "display_name": "Farah P.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1005",
+     "user_name": "gopal.s@agency-a.example",
+     "display_name": "Gopal S.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1006",
+     "user_name": "hana.l@agency-a.example",
+     "display_name": "Hana L.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1007",
+     "user_name": "ivan.m@agency-a.example",
+     "display_name": "Ivan M.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1008",
+     "user_name": "jia.h@agency-a.example",
+     "display_name": "Jia H.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1009",
+     "user_name": "kumar.n@agency-a.example",
+     "display_name": "Kumar N.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1010",
+     "user_name": "lina.b@agency-a.example",
+     "display_name": "Lina B.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1011",
+     "user_name": "mei.c@agency-a.example",
+     "display_name": "Mei C.",
+     "active": true,
+     "groups": [
+      "bi-team",
+      "admins"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1012",
+     "user_name": "nadia.d@agency-a.example",
+     "display_name": "Nadia D.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1013",
+     "user_name": "omar.g@agency-a.example",
+     "display_name": "Omar G.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1014",
+     "user_name": "priya.y@agency-a.example",
+     "display_name": "Priya Y.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1015",
+     "user_name": "qi.r@agency-a.example",
+     "display_name": "Qi R.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1016",
+     "user_name": "raj.t@agency-a.example",
+     "display_name": "Raj T.",
+     "active": true,
+     "groups": [
+      "analysts",
+      "admins"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1017",
+     "user_name": "sara.w@agency-a.example",
+     "display_name": "Sara W.",
+     "active": false,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1018",
+     "user_name": "tan.k@agency-a.example",
+     "display_name": "Tan K.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1019",
+     "user_name": "uma.p@agency-a.example",
+     "display_name": "Uma P.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1020",
+     "user_name": "vik.s@agency-a.example",
+     "display_name": "Vik S.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1021",
+     "user_name": "wei.l@agency-a.example",
+     "display_name": "Wei L.",
+     "active": true,
+     "groups": [],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1022",
+     "user_name": "xin.m@agency-a.example",
+     "display_name": "Xin M.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1023",
+     "user_name": "yusuf.h@agency-a.example",
+     "display_name": "Yusuf H.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1024",
+     "user_name": "zara.n@agency-a.example",
+     "display_name": "Zara N.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1025",
+     "user_name": "amir.b@agency-a.example",
+     "display_name": "Amir B.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1026",
+     "user_name": "bella.c@agency-a.example",
+     "display_name": "Bella C.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1027",
+     "user_name": "chandra.d@agency-a.example",
+     "display_name": "Chandra D.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1028",
+     "user_name": "dina.g@agency-a.example",
+     "display_name": "Dina G.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1029",
+     "user_name": "eric.y@agency-a.example",
+     "display_name": "Eric Y.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1030",
+     "user_name": "fiona.r@agency-a.example",
+     "display_name": "Fiona R.",
+     "active": true,
+     "groups": [],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1031",
+     "user_name": "guo.t@agency-a.example",
+     "display_name": "Guo T.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1032",
+     "user_name": "hari.w@agency-a.example",
+     "display_name": "Hari W.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1033",
+     "user_name": "irene.k@agency-a.example",
+     "display_name": "Irene K.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1034",
+     "user_name": "jon.p@agency-a.example",
+     "display_name": "Jon P.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1035",
+     "user_name": "kai.s@agency-a.example",
+     "display_name": "Kai S.",
+     "active": true,
+     "groups": [
+      "bi-team"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1036",
+     "user_name": "leo.l@agency-a.example",
+     "display_name": "Leo L.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1037",
+     "user_name": "maya.m@agency-a.example",
+     "display_name": "Maya M.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1038",
+     "user_name": "nur.h@agency-a.example",
+     "display_name": "Nur H.",
+     "active": true,
+     "groups": [],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    },
+    {
+     "id": "1039",
+     "user_name": "oscar.n@agency-a.example",
+     "display_name": "Oscar N.",
+     "active": true,
+     "groups": [
+      "data-eng"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access",
+      "allow-cluster-create"
+     ]
+    },
+    {
+     "id": "1040",
+     "user_name": "paul.b@agency-a.example",
+     "display_name": "Paul B.",
+     "active": true,
+     "groups": [
+      "analysts"
+     ],
+     "entitlements": [
+      "workspace-access",
+      "databricks-sql-access"
+     ]
+    }
+   ]
+  },
+  "compute": {
+   "runtimes": {
+    "17.3.x-scala2.13": "17.3 LTS",
+    "17.3.x-cpu-ml-scala2.13": "17.3 LTS ML",
+    "16.4.x-scala2.12": "16.4 LTS",
+    "15.4.x-scala2.12": "15.4 LTS",
+    "14.3.x-scala2.12": "14.3 LTS",
+    "13.3.x-scala2.12": "13.3 LTS",
+    "12.2.x-scala2.12": "12.2 LTS"
+   },
+   "clusters": [
+    {
+     "cluster_id": "1015-c1ba92",
+     "cluster_name": "etl-shared",
+     "state": "RUNNING",
+     "cluster_source": "UI",
+     "data_security_mode": "USER_ISOLATION",
+     "single_user_name": null,
+     "spark_version": "16.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "data-eng",
+     "autotermination_minutes": 30,
+     "policy_name": "etl-policy",
+     "permissions": [
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_RESTART"
+      },
+      {
+       "principal": "admins",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-48fb1e",
+     "cluster_name": "bi-extracts",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "USER_ISOLATION",
+     "single_user_name": null,
+     "spark_version": "15.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "bi-team",
+     "autotermination_minutes": 20,
+     "policy_name": "bi-policy",
+     "permissions": [
+      {
+       "principal": "bi-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "admins",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-8aa0ba",
+     "cluster_name": "ml-sandbox",
+     "state": "RUNNING",
+     "cluster_source": "UI",
+     "data_security_mode": "SINGLE_USER",
+     "single_user_name": "aisha.r@agency-a.example",
+     "spark_version": "17.3.x-cpu-ml-scala2.13",
+     "docker_image": null,
+     "creator": "aisha.r@agency-a.example",
+     "autotermination_minutes": 0,
+     "policy_name": null,
+     "permissions": [
+      {
+       "principal": "aisha.r@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-9f2c18",
+     "cluster_name": "geo-tools",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "SINGLE_USER",
+     "single_user_name": "dev.k@agency-a.example",
+     "spark_version": "16.4.x-scala2.12",
+     "docker_image": "registry.agency-a.example/geo:2.1",
+     "creator": "dev.k@agency-a.example",
+     "autotermination_minutes": 45,
+     "policy_name": "ds-policy",
+     "permissions": [
+      {
+       "principal": "dev.k@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-ba2684",
+     "cluster_name": "adhoc-qa",
+     "state": "RUNNING",
+     "cluster_source": "UI",
+     "data_security_mode": "DATA_SECURITY_MODE_DEDICATED",
+     "single_user_name": "qa-team",
+     "spark_version": "14.3.x-scala2.12",
+     "docker_image": null,
+     "creator": "dev.k@agency-a.example",
+     "autotermination_minutes": 0,
+     "policy_name": null,
+     "permissions": [
+      {
+       "principal": "qa-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "dev.k@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-056397",
+     "cluster_name": "legacy-reports",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "NONE",
+     "single_user_name": null,
+     "spark_version": "12.2.x-scala2.12",
+     "docker_image": null,
+     "creator": "bi-team",
+     "autotermination_minutes": 60,
+     "policy_name": "bi-policy",
+     "permissions": [
+      {
+       "principal": "users",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "bi-team",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-58180e",
+     "cluster_name": "etl-dev",
+     "state": "RUNNING",
+     "cluster_source": "UI",
+     "data_security_mode": "USER_ISOLATION",
+     "single_user_name": null,
+     "spark_version": "16.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "data-eng",
+     "autotermination_minutes": 30,
+     "policy_name": "etl-policy",
+     "permissions": [
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_RESTART"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-22db61",
+     "cluster_name": "ds-team",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "USER_ISOLATION",
+     "single_user_name": null,
+     "spark_version": "17.3.x-scala2.13",
+     "docker_image": null,
+     "creator": "ds-team",
+     "autotermination_minutes": 45,
+     "policy_name": "ds-policy",
+     "permissions": [
+      {
+       "principal": "ds-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-d2d9e7",
+     "cluster_name": "fin-analysis",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "DATA_SECURITY_MODE_DEDICATED",
+     "single_user_name": "fin-team",
+     "spark_version": "15.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "omar.g@agency-a.example",
+     "autotermination_minutes": 60,
+     "policy_name": "bi-policy",
+     "permissions": [
+      {
+       "principal": "fin-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-c28470",
+     "cluster_name": "ml-training",
+     "state": "RUNNING",
+     "cluster_source": "UI",
+     "data_security_mode": "DATA_SECURITY_MODE_DEDICATED",
+     "single_user_name": "ml-team",
+     "spark_version": "17.3.x-cpu-ml-scala2.13",
+     "docker_image": "registry.agency-a.example/ml:1.4",
+     "creator": "aisha.r@agency-a.example",
+     "autotermination_minutes": 30,
+     "policy_name": "ml-policy",
+     "permissions": [
+      {
+       "principal": "ml-team",
+       "type": "group",
+       "level": "CAN_RESTART"
+      },
+      {
+       "principal": "aisha.r@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-8d8e0e",
+     "cluster_name": "report-builder",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "USER_ISOLATION",
+     "single_user_name": null,
+     "spark_version": "16.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "bi-team",
+     "autotermination_minutes": 20,
+     "policy_name": "bi-policy",
+     "permissions": [
+      {
+       "principal": "bi-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-5e350d",
+     "cluster_name": "old-etl",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "NONE",
+     "single_user_name": null,
+     "spark_version": "15.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "data-eng",
+     "autotermination_minutes": 0,
+     "policy_name": null,
+     "permissions": [
+      {
+       "principal": "users",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-d50434",
+     "cluster_name": "ingest-runner",
+     "state": "RUNNING",
+     "cluster_source": "UI",
+     "data_security_mode": "SINGLE_USER",
+     "single_user_name": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "spark_version": "16.4.x-scala2.12",
+     "docker_image": null,
+     "creator": "sp-ingest",
+     "autotermination_minutes": 15,
+     "policy_name": "etl-policy",
+     "permissions": [
+      {
+       "principal": "sp-ingest",
+       "type": "service_principal",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-35ac59",
+     "cluster_name": "qa-old",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "DATA_SECURITY_MODE_DEDICATED",
+     "single_user_name": "qa-team",
+     "spark_version": "13.3.x-scala2.12",
+     "docker_image": null,
+     "creator": "dev.k@agency-a.example",
+     "autotermination_minutes": 60,
+     "policy_name": "ds-policy",
+     "permissions": [
+      {
+       "principal": "qa-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "dev.k@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-5deb75",
+     "cluster_name": "shared-legacy-13",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "USER_ISOLATION",
+     "single_user_name": null,
+     "spark_version": "13.3.x-scala2.12",
+     "docker_image": null,
+     "creator": "bi-team",
+     "autotermination_minutes": 30,
+     "policy_name": "bi-policy",
+     "permissions": [
+      {
+       "principal": "bi-team",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "analysts",
+       "type": "group",
+       "level": "CAN_ATTACH_TO"
+      },
+      {
+       "principal": "admins",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "cluster_id": "1015-fd2546",
+     "cluster_name": "genai-lab",
+     "state": "TERMINATED",
+     "cluster_source": "UI",
+     "data_security_mode": "SINGLE_USER",
+     "single_user_name": "raj.t@agency-a.example",
+     "spark_version": "17.3.x-scala2.13",
+     "docker_image": null,
+     "creator": "raj.t@agency-a.example",
+     "autotermination_minutes": 30,
+     "policy_name": "ds-policy",
+     "permissions": [
+      {
+       "principal": "raj.t@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    }
+   ],
+   "warehouses": [
+    {
+     "id": "1298a461733150",
+     "name": "bi-warehouse",
+     "state": "RUNNING",
+     "warehouse_type": "PRO",
+     "serverless": true,
+     "cluster_size": "Small",
+     "min_num_clusters": 1,
+     "max_num_clusters": 2,
+     "auto_stop_mins": 10,
+     "creator": "bi-team",
+     "permissions": [
+      {
+       "principal": "bi-team",
+       "type": "group",
+       "level": "CAN_USE"
+      },
+      {
+       "principal": "sp-dashboards",
+       "type": "service_principal",
+       "level": "CAN_USE"
+      },
+      {
+       "principal": "admins",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    },
+    {
+     "id": "9deefaadef0651",
+     "name": "eng-warehouse",
+     "state": "STOPPED",
+     "warehouse_type": "PRO",
+     "serverless": false,
+     "cluster_size": "Medium",
+     "min_num_clusters": 1,
+     "max_num_clusters": 1,
+     "auto_stop_mins": 120,
+     "creator": "data-eng",
+     "permissions": [
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_USE"
+      },
+      {
+       "principal": "admins",
+       "type": "group",
+       "level": "CAN_MANAGE"
+      }
+     ]
+    }
+   ],
+   "serverless": {
+    "configured": true,
+    "objects": [
+     {
+      "key": "interactive",
+      "name": "Default interactive compute",
+      "id": "1fef4c5c-8201-5b20-abbc-a5c4c73d3a7a",
+      "used_for": "Notebooks, Databricks Connect",
+      "permissions": [
+       {
+        "principal": "users",
+        "type": "group",
+        "level": "CAN_USE"
+       },
+       {
+        "principal": "admins",
+        "type": "group",
+        "level": "CAN_MANAGE"
+       }
+      ]
+     },
+     {
+      "key": "automated",
+      "name": "Default automated compute",
+      "id": "0c4ac449-c30d-55f9-aff5-12c6ef4ee70c",
+      "used_for": "Jobs, Lakeflow pipelines",
+      "permissions": [
+       {
+        "principal": "data-eng",
+        "type": "group",
+        "level": "CAN_USE"
+       },
+       {
+        "principal": "admins",
+        "type": "group",
+        "level": "CAN_MANAGE"
+       },
+       {
+        "principal": "sp-ingest",
+        "type": "service_principal",
+        "level": "CAN_USE"
+       },
+       {
+        "principal": "sp-dq-checks",
+        "type": "service_principal",
+        "level": "CAN_USE"
+       },
+       {
+        "principal": "aisha.r@agency-a.example",
+        "type": "user",
+        "level": "CAN_USE"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "jobs": {
+   "jobs": [
+    {
+     "job_id": 100000,
+     "name": "bronze_ingest_daily",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 2 * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e"
+    },
+    {
+     "job_id": 100001,
+     "name": "silver_merge_cases",
+     "run_as": "ben.t@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 * * * ?",
+     "creator": "ben.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "be043c36-096c-57f4-8a0f-19ced7b8f79e"
+    },
+    {
+     "job_id": 100002,
+     "name": "gold_kpi_refresh",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    },
+    {
+     "job_id": 100003,
+     "name": "dq_checks_hourly",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [
+      "1015-c1ba92"
+     ],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100004,
+     "name": "ml_score_cases",
+     "run_as": "aisha.r@agency-a.example",
+     "run_as_type": "user",
+     "schedule": null,
+     "creator": "aisha.r@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100005,
+     "name": "export_partner_feed",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    },
+    {
+     "job_id": 100006,
+     "name": "bronze_api_pull",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e"
+    },
+    {
+     "job_id": 100007,
+     "name": "silver_dedupe",
+     "run_as": "dev.k@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 * * * ?",
+     "creator": "dev.k@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "be043c36-096c-57f4-8a0f-19ced7b8f79e"
+    },
+    {
+     "job_id": 100008,
+     "name": "gold_finance_view",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 2 * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [
+      "1015-48fb1e"
+     ],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100009,
+     "name": "archive_landing",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": null,
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100010,
+     "name": "refresh_dashboards",
+     "run_as": "hana.l@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 * * * ?",
+     "creator": "hana.l@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "be043c36-096c-57f4-8a0f-19ced7b8f79e"
+    },
+    {
+     "job_id": 100011,
+     "name": "vacuum_tables",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    },
+    {
+     "job_id": 100012,
+     "name": "sync_reference",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 2 * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e"
+    },
+    {
+     "job_id": 100013,
+     "name": "weekly_report",
+     "run_as": "raj.t@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [
+      "1015-c1ba92"
+     ],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100014,
+     "name": "bronze_sftp_files",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": null,
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100015,
+     "name": "silver_address_clean",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e"
+    },
+    {
+     "job_id": 100016,
+     "name": "gold_ops_summary",
+     "run_as": "omar.g@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 2 * * ?",
+     "creator": "omar.g@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "be043c36-096c-57f4-8a0f-19ced7b8f79e"
+    },
+    {
+     "job_id": 100017,
+     "name": "ml_retrain_monthly",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    },
+    {
+     "job_id": 100018,
+     "name": "pii_scan",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e"
+    },
+    {
+     "job_id": 100019,
+     "name": "backup_configs",
+     "run_as": "lina.b@agency-a.example",
+     "run_as_type": "user",
+     "schedule": null,
+     "creator": "lina.b@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100020,
+     "name": "bronze_events_stream",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 2 * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    },
+    {
+     "job_id": 100021,
+     "name": "silver_case_events",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e"
+    },
+    {
+     "job_id": 100022,
+     "name": "gold_case_sla",
+     "run_as": "chen.w@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 * * * ?",
+     "creator": "chen.w@agency-a.example",
+     "all_purpose_clusters": [
+      "1015-8d8e0e"
+     ],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100023,
+     "name": "notify_owners",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    },
+    {
+     "job_id": 100024,
+     "name": "cost_snapshot",
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "run_as_type": "service_principal",
+     "schedule": null,
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": null
+    },
+    {
+     "job_id": 100025,
+     "name": "audit_extract",
+     "run_as": "guo.t@agency-a.example",
+     "run_as_type": "user",
+     "schedule": "0 0 * * * ?",
+     "creator": "guo.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "be043c36-096c-57f4-8a0f-19ced7b8f79e"
+    },
+    {
+     "job_id": 100026,
+     "name": "sandbox_test",
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "run_as_type": "service_principal",
+     "schedule": "0 0 * * * ?",
+     "creator": "raj.t@agency-a.example",
+     "all_purpose_clusters": [],
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315"
+    }
+   ],
+   "runs": [
+    {
+     "job_id": 100000,
+     "run_id": 1000001,
+     "job_name": "bronze_ingest_daily",
+     "start_time": 1791936000000,
+     "result": "FAILED",
+     "message": "Permission denied on volume"
+    },
+    {
+     "job_id": 100000,
+     "run_id": 1000002,
+     "job_name": "bronze_ingest_daily",
+     "start_time": 1791849600000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100001,
+     "run_id": 1000011,
+     "job_name": "silver_merge_cases",
+     "start_time": 1791849600000,
+     "result": "FAILED",
+     "message": "Schema mismatch on column case_id"
+    },
+    {
+     "job_id": 100001,
+     "run_id": 1000012,
+     "job_name": "silver_merge_cases",
+     "start_time": 1791763200000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100002,
+     "run_id": 1000021,
+     "job_name": "gold_kpi_refresh",
+     "start_time": 1791676800000,
+     "result": "FAILED",
+     "message": "Timed out after 2 hours"
+    },
+    {
+     "job_id": 100002,
+     "run_id": 1000022,
+     "job_name": "gold_kpi_refresh",
+     "start_time": 1791590400000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100003,
+     "run_id": 1000031,
+     "job_name": "dq_checks_hourly",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100003,
+     "run_id": 1000032,
+     "job_name": "dq_checks_hourly",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100004,
+     "run_id": 1000041,
+     "job_name": "ml_score_cases",
+     "start_time": 1791244800000,
+     "result": "FAILED",
+     "message": "Permission denied on volume"
+    },
+    {
+     "job_id": 100004,
+     "run_id": 1000042,
+     "job_name": "ml_score_cases",
+     "start_time": 1791158400000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100005,
+     "run_id": 1000051,
+     "job_name": "export_partner_feed",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100005,
+     "run_id": 1000052,
+     "job_name": "export_partner_feed",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100006,
+     "run_id": 1000061,
+     "job_name": "bronze_api_pull",
+     "start_time": 1790985600000,
+     "result": "FAILED",
+     "message": "Timed out after 2 hours"
+    },
+    {
+     "job_id": 100006,
+     "run_id": 1000062,
+     "job_name": "bronze_api_pull",
+     "start_time": 1790899200000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100007,
+     "run_id": 1000071,
+     "job_name": "silver_dedupe",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100007,
+     "run_id": 1000072,
+     "job_name": "silver_dedupe",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100008,
+     "run_id": 1000081,
+     "job_name": "gold_finance_view",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100008,
+     "run_id": 1000082,
+     "job_name": "gold_finance_view",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100009,
+     "run_id": 1000091,
+     "job_name": "archive_landing",
+     "start_time": 1790294400000,
+     "result": "FAILED",
+     "message": "Schema mismatch on column case_id"
+    },
+    {
+     "job_id": 100009,
+     "run_id": 1000092,
+     "job_name": "archive_landing",
+     "start_time": 1790208000000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100010,
+     "run_id": 1000101,
+     "job_name": "refresh_dashboards",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100010,
+     "run_id": 1000102,
+     "job_name": "refresh_dashboards",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100011,
+     "run_id": 1000111,
+     "job_name": "vacuum_tables",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100011,
+     "run_id": 1000112,
+     "job_name": "vacuum_tables",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100012,
+     "run_id": 1000121,
+     "job_name": "sync_reference",
+     "start_time": 1789689600000,
+     "result": "FAILED",
+     "message": "Permission denied on volume"
+    },
+    {
+     "job_id": 100012,
+     "run_id": 1000122,
+     "job_name": "sync_reference",
+     "start_time": 1789603200000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100013,
+     "run_id": 1000131,
+     "job_name": "weekly_report",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100013,
+     "run_id": 1000132,
+     "job_name": "weekly_report",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100014,
+     "run_id": 1000141,
+     "job_name": "bronze_sftp_files",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100014,
+     "run_id": 1000142,
+     "job_name": "bronze_sftp_files",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100015,
+     "run_id": 1000151,
+     "job_name": "silver_address_clean",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100015,
+     "run_id": 1000152,
+     "job_name": "silver_address_clean",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100016,
+     "run_id": 1000161,
+     "job_name": "gold_ops_summary",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100016,
+     "run_id": 1000162,
+     "job_name": "gold_ops_summary",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100017,
+     "run_id": 1000171,
+     "job_name": "ml_retrain_monthly",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100017,
+     "run_id": 1000172,
+     "job_name": "ml_retrain_monthly",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100018,
+     "run_id": 1000181,
+     "job_name": "pii_scan",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100018,
+     "run_id": 1000182,
+     "job_name": "pii_scan",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100019,
+     "run_id": 1000191,
+     "job_name": "backup_configs",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100019,
+     "run_id": 1000192,
+     "job_name": "backup_configs",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100020,
+     "run_id": 1000201,
+     "job_name": "bronze_events_stream",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100020,
+     "run_id": 1000202,
+     "job_name": "bronze_events_stream",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100021,
+     "run_id": 1000211,
+     "job_name": "silver_case_events",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100021,
+     "run_id": 1000212,
+     "job_name": "silver_case_events",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100022,
+     "run_id": 1000221,
+     "job_name": "gold_case_sla",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100022,
+     "run_id": 1000222,
+     "job_name": "gold_case_sla",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100023,
+     "run_id": 1000231,
+     "job_name": "notify_owners",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100023,
+     "run_id": 1000232,
+     "job_name": "notify_owners",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100024,
+     "run_id": 1000241,
+     "job_name": "cost_snapshot",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100024,
+     "run_id": 1000242,
+     "job_name": "cost_snapshot",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100025,
+     "run_id": 1000251,
+     "job_name": "audit_extract",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100025,
+     "run_id": 1000252,
+     "job_name": "audit_extract",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100026,
+     "run_id": 1000261,
+     "job_name": "sandbox_test",
+     "start_time": 1791944640000,
+     "result": "SUCCESS",
+     "message": ""
+    },
+    {
+     "job_id": 100026,
+     "run_id": 1000262,
+     "job_name": "sandbox_test",
+     "start_time": 1791858240000,
+     "result": "SUCCESS",
+     "message": ""
+    }
+   ],
+   "pipelines": [
+    {
+     "pipeline_id": "d7749148-dd02-5c09-89ff-51189c8ab40a",
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e",
+     "name": "cases_bronze_silver",
+     "state": "IDLE",
+     "health": "HEALTHY",
+     "continuous": false,
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "last_update_time": 1791970560000
+    },
+    {
+     "pipeline_id": "0908b1ed-9c9c-5457-ae70-738de7623382",
+     "usage_policy_id": "f41b8e2f-878d-5525-98dc-aae5507e2d3e",
+     "name": "events_stream",
+     "state": "RUNNING",
+     "health": "HEALTHY",
+     "continuous": true,
+     "run_as": "c39f04c0-cfa8-57eb-8bb9-849d6be72b67",
+     "last_update_time": 1790812800000
+    },
+    {
+     "pipeline_id": "67917cb7-d97d-59fd-baa4-c98977d6c586",
+     "usage_policy_id": "be043c36-096c-57f4-8a0f-19ced7b8f79e",
+     "name": "finance_gold",
+     "state": "IDLE",
+     "health": "HEALTHY",
+     "continuous": false,
+     "run_as": "c425769d-0c02-5bac-8a00-ea493977fbe7",
+     "last_update_time": 1791979200000
+    },
+    {
+     "pipeline_id": "2fe2ff62-5dc1-5ed6-812a-e6c07baf1dd0",
+     "usage_policy_id": "52ff30ba-6956-5d5f-9b9a-37391d6ff315",
+     "name": "reference_sync",
+     "state": "IDLE",
+     "health": "HEALTHY",
+     "continuous": false,
+     "run_as": "660aa04b-4a48-56ca-b493-116c7a8edb68",
+     "last_update_time": 1791927360000
+    },
+    {
+     "pipeline_id": "0ac8cc44-cb06-5c27-a8fc-31bd91a1663c",
+     "usage_policy_id": null,
+     "name": "address_clean",
+     "state": "IDLE",
+     "health": "HEALTHY",
+     "continuous": false,
+     "run_as": "dev.k@agency-a.example",
+     "last_update_time": 1791849600000
+    }
+   ]
+  },
+  "secrets": {
+   "scopes": [
+    {
+     "name": "agency_a_ingest",
+     "backend": "DATABRICKS",
+     "keys": 9,
+     "acl": [
+      {
+       "principal": "admins",
+       "permission": "MANAGE"
+      },
+      {
+       "principal": "etl-runners",
+       "permission": "READ"
+      }
+     ]
+    },
+    {
+     "name": "agency_a_api_keys",
+     "backend": "DATABRICKS",
+     "keys": 6,
+     "acl": [
+      {
+       "principal": "admins",
+       "permission": "MANAGE"
+      },
+      {
+       "principal": "data-eng",
+       "permission": "WRITE"
+      }
+     ]
+    },
+    {
+     "name": "shared_vault",
+     "backend": "AZURE_KEYVAULT",
+     "keys": 5,
+     "acl": [
+      {
+       "principal": "admins",
+       "permission": "MANAGE"
+      }
+     ]
+    },
+    {
+     "name": "sandbox_tmp",
+     "backend": "DATABRICKS",
+     "keys": 3,
+     "acl": [
+      {
+       "principal": "users",
+       "permission": "MANAGE"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "token_id": "3bc7b4cc-a4d",
+     "owner": "ben.t@agency-a.example",
+     "comment": "dbt runs",
+     "creation_time": 1761350400000,
+     "expiry_time": 1794268800000,
+     "last_used_day": 1791763200000
+    },
+    {
+     "token_id": "cf736d01-332",
+     "owner": "ben.t@agency-a.example",
+     "comment": "local CLI",
+     "creation_time": 1738454400000,
+     "expiry_time": 1809302400000,
+     "last_used_day": 1779926400000
+    },
+    {
+     "token_id": "1ffffc8d-aa8",
+     "owner": "ben.t@agency-a.example",
+     "comment": "old laptop",
+     "creation_time": 1736294400000,
+     "expiry_time": null,
+     "last_used_day": 1773878400000
+    },
+    {
+     "token_id": "32f7054a-df8",
+     "owner": "aisha.r@agency-a.example",
+     "comment": "notebook CLI",
+     "creation_time": 1768003200000,
+     "expiry_time": 1797206400000,
+     "last_used_day": 1791158400000
+    },
+    {
+     "token_id": "ee024dfc-cc8",
+     "owner": "aisha.r@agency-a.example",
+     "comment": "VS Code",
+     "creation_time": 1785715200000,
+     "expiry_time": 1817942400000,
+     "last_used_day": 1791849600000
+    },
+    {
+     "token_id": "c139f61e-959",
+     "owner": "chen.w@agency-a.example",
+     "comment": "BI tool",
+     "creation_time": 1770163200000,
+     "expiry_time": 1802390400000,
+     "last_used_day": 1788566400000
+    },
+    {
+     "token_id": "de815eb7-5b0",
+     "owner": "dev.k@agency-a.example",
+     "comment": "old script",
+     "creation_time": 1740787200000,
+     "expiry_time": 1826582400000,
+     "last_used_day": 1783814400000
+    },
+    {
+     "token_id": "cafee9e1-baa",
+     "owner": "dev.k@agency-a.example",
+     "comment": "test",
+     "creation_time": 1749168000000,
+     "expiry_time": 1799798400000,
+     "last_used_day": 1781654400000
+    },
+    {
+     "token_id": "93b9f81e-978",
+     "owner": "lina.b@agency-a.example",
+     "comment": "test",
+     "creation_time": 1767312000000,
+     "expiry_time": null,
+     "last_used_day": 1780790400000
+    },
+    {
+     "token_id": "325689c4-054",
+     "owner": "raj.t@agency-a.example",
+     "comment": "Terraform",
+     "creation_time": 1775001600000,
+     "expiry_time": 1809302400000,
+     "last_used_day": 1774742400000
+    },
+    {
+     "token_id": "52b25ff4-17a",
+     "owner": "raj.t@agency-a.example",
+     "comment": "CI pipeline",
+     "creation_time": 1790812800000,
+     "expiry_time": 1823558400000,
+     "last_used_day": 1791936000000
+    },
+    {
+     "token_id": "70b05ab4-224",
+     "owner": "mei.c@agency-a.example",
+     "comment": "VS Code",
+     "creation_time": 1780963200000,
+     "expiry_time": 1817942400000,
+     "last_used_day": 1791590400000
+    },
+    {
+     "token_id": "7ed2024f-3a8",
+     "owner": "alex.t@agency-a.example",
+     "comment": "CLI",
+     "creation_time": 1789862400000,
+     "expiry_time": 1794268800000,
+     "last_used_day": 1791936000000
+    },
+    {
+     "token_id": "4b1c9c85-5f3",
+     "owner": "omar.g@agency-a.example",
+     "comment": "export",
+     "creation_time": 1778457600000,
+     "expiry_time": 1799798400000,
+     "last_used_day": 1786838400000
+    },
+    {
+     "token_id": "b0dbc7a7-5e8",
+     "owner": "omar.g@agency-a.example",
+     "comment": "Power Query",
+     "creation_time": 1772409600000,
+     "expiry_time": 1807574400000,
+     "last_used_day": 1783382400000
+    },
+    {
+     "token_id": "89107930-8d2",
+     "owner": "hana.l@agency-a.example",
+     "comment": "Power BI",
+     "creation_time": 1783382400000,
+     "expiry_time": 1795910400000,
+     "last_used_day": 1784073600000
+    },
+    {
+     "token_id": "94613bb7-8ee",
+     "owner": "guo.t@agency-a.example",
+     "comment": "Airflow",
+     "creation_time": 1785628800000,
+     "expiry_time": 1823558400000,
+     "last_used_day": 1790294400000
+    }
+   ]
+  },
+  "ai": {
+   "endpoints": [
+    {
+     "name": "agency-a-chat",
+     "id": "ep-agency-a-chat",
+     "kind": "external",
+     "provider": "openai",
+     "serves": "gpt-5",
+     "task": "llm/v1/chat",
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": "secret",
+     "gateway": {
+      "usage": false,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "raj.t@agency-a.example",
+     "created_time": 1788480000000,
+     "permissions": [
+      {
+       "principal": "users",
+       "type": "group",
+       "level": "CAN_QUERY",
+       "inherited": false
+      },
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-claims-model",
+     "id": "ep-agency-a-claims-model",
+     "kind": "custom",
+     "provider": null,
+     "serves": "agency_a_prod.ml.claims v4",
+     "task": null,
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": null,
+     "gateway": {
+      "usage": false,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "mei.c@agency-a.example",
+     "created_time": 1788566400000,
+     "permissions": [
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      },
+      {
+       "principal": "claims-team",
+       "type": "group",
+       "level": "CAN_QUERY",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-embed",
+     "id": "ep-agency-a-embed",
+     "kind": "external",
+     "provider": "azure_openai",
+     "serves": "text-embedding-3-large",
+     "task": "llm/v1/embeddings",
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": "secret",
+     "gateway": {
+      "usage": false,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "raj.t@agency-a.example",
+     "created_time": 1788566400000,
+     "permissions": [
+      {
+       "principal": "ml-team",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-fraud-score",
+     "id": "ep-agency-a-fraud-score",
+     "kind": "custom",
+     "provider": null,
+     "serves": "agency_a_prod.ml.fraud v7",
+     "task": null,
+     "ready": "NOT_READY",
+     "update": "NOT_UPDATING",
+     "key": null,
+     "gateway": {
+      "usage": true,
+      "inference": true,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "raj.t@agency-a.example",
+     "created_time": 1788566400000,
+     "permissions": [
+      {
+       "principal": "data-eng",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-legacy-llm",
+     "id": "ep-agency-a-legacy-llm",
+     "kind": "external",
+     "provider": "anthropic",
+     "serves": "claude-sonnet",
+     "task": "llm/v1/chat",
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": "plain",
+     "gateway": {
+      "usage": false,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "alex.t@agency-a.example",
+     "created_time": 1781654400000,
+     "permissions": [
+      {
+       "principal": "ml-team",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      },
+      {
+       "principal": "analysts",
+       "type": "group",
+       "level": "CAN_QUERY",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-rag-agent",
+     "id": "ep-agency-a-rag-agent",
+     "kind": "agent",
+     "provider": null,
+     "serves": "agency_a_prod.ai.rag_agent v3",
+     "task": "agent/v1/responses",
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": null,
+     "gateway": {
+      "usage": false,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "raj.t@agency-a.example",
+     "created_time": 1788566400000,
+     "permissions": [
+      {
+       "principal": "users",
+       "type": "group",
+       "level": "CAN_QUERY",
+       "inherited": false
+      },
+      {
+       "principal": "ml-team",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-summarise",
+     "id": "ep-agency-a-summarise",
+     "kind": "foundation",
+     "provider": null,
+     "serves": "system.ai.llama_4_maverick",
+     "task": "llm/v1/chat",
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": null,
+     "gateway": {
+      "usage": true,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 1
+     },
+     "creator": "raj.t@agency-a.example",
+     "created_time": 1788566400000,
+     "permissions": [
+      {
+       "principal": "analysts",
+       "type": "group",
+       "level": "CAN_QUERY",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "ka-agency-a-triage",
+     "id": "ep-ka-agency-a-triage",
+     "kind": "agent",
+     "provider": null,
+     "serves": "Knowledge assistant",
+     "task": "agent/v1/responses",
+     "ready": "READY",
+     "update": "NOT_UPDATING",
+     "key": null,
+     "gateway": {
+      "usage": false,
+      "inference": false,
+      "guardrails": false,
+      "rate_limits": 0
+     },
+     "creator": "raj.t@agency-a.example",
+     "created_time": 1790985600000,
+     "permissions": [
+      {
+       "principal": "support-team",
+       "type": "group",
+       "level": "CAN_QUERY",
+       "inherited": false
+      }
+     ]
+    }
+   ],
+   "apps": [
+    {
+     "name": "agency-a-chatbot",
+     "app_state": "RUNNING",
+     "compute_state": "ACTIVE",
+     "size": "MEDIUM",
+     "creator": "raj.t@agency-a.example",
+     "service_principal": "app-7c21 agency-a-chatbot",
+     "user_scopes": [
+      "sql",
+      "model-serving"
+     ],
+     "resources": [
+      {
+       "kind": "sql_warehouse",
+       "name": "sql-warehouse",
+       "target": "a1b2c3d4e5f60718",
+       "permission": "CAN_USE"
+      },
+      {
+       "kind": "serving_endpoint",
+       "name": "chat",
+       "target": "agency-a-chat",
+       "permission": "CAN_QUERY"
+      },
+      {
+       "kind": "secret",
+       "name": "api",
+       "target": "agency-a / chatbot-key",
+       "permission": "READ"
+      }
+     ],
+     "created_time": 1789430400000,
+     "updated_time": 1791763200000,
+     "updater": "raj.t@agency-a.example",
+     "permissions": [
+      {
+       "principal": "users",
+       "type": "group",
+       "level": "CAN_USE",
+       "inherited": false
+      },
+      {
+       "principal": "raj.t@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "agency-a-report-ui",
+     "app_state": "UNAVAILABLE",
+     "compute_state": "STOPPED",
+     "size": "MEDIUM",
+     "creator": "mei.c@agency-a.example",
+     "service_principal": "app-19ab agency-a-report-ui",
+     "user_scopes": [],
+     "resources": [
+      {
+       "kind": "sql_warehouse",
+       "name": "sql-warehouse",
+       "target": "a1b2c3d4e5f60718",
+       "permission": "CAN_USE"
+      }
+     ],
+     "created_time": 1785542400000,
+     "updated_time": 1786838400000,
+     "updater": "mei.c@agency-a.example",
+     "permissions": [
+      {
+       "principal": "analysts",
+       "type": "group",
+       "level": "CAN_USE",
+       "inherited": false
+      },
+      {
+       "principal": "mei.c@agency-a.example",
+       "type": "user",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    },
+    {
+     "name": "bricksight",
+     "app_state": "RUNNING",
+     "compute_state": "ACTIVE",
+     "size": "MEDIUM",
+     "creator": "alex.t@agency-a.example",
+     "service_principal": "app-2f05 bricksight",
+     "user_scopes": [
+      "catalog.catalogs",
+      "catalog.schemas",
+      "catalog.tables",
+      "catalog.connections",
+      "ai-gateway",
+      "sql"
+     ],
+     "resources": [],
+     "created_time": 1791590400000,
+     "updated_time": 1791936000000,
+     "updater": "alex.t@agency-a.example",
+     "permissions": [
+      {
+       "principal": "admins",
+       "type": "group",
+       "level": "CAN_MANAGE",
+       "inherited": false
+      }
+     ]
+    }
+   ],
+   "genie": [
+    {
+     "id": "01f0a1",
+     "title": "Agency A claims questions",
+     "warehouse_id": "a1b2c3d4e5f60718",
+     "updated_time": 1791504000000
+    },
+    {
+     "id": "01f0a2",
+     "title": "Agency A finance KPIs",
+     "warehouse_id": "a1b2c3d4e5f60718",
+     "updated_time": 1790208000000
+    }
+   ],
+   "vector": {
+    "endpoints": [
+     {
+      "name": "agency-a-vs",
+      "type": "STANDARD",
+      "state": "ONLINE",
+      "indexes": 2,
+      "creator": "raj.t@agency-a.example",
+      "created_time": 1787702400000
+     },
+     {
+      "name": "agency-a-vs-test",
+      "type": "STANDARD",
+      "state": "ONLINE",
+      "indexes": 0,
+      "creator": "mei.c@agency-a.example",
+      "created_time": 1791244800000
+     }
+    ],
+    "indexes": [
+     {
+      "name": "agency_a_prod.ai.policy_chunks_index",
+      "endpoint": "agency-a-vs",
+      "type": "DELTA_SYNC",
+      "primary_key": "chunk_id",
+      "creator": "raj.t@agency-a.example"
+     },
+     {
+      "name": "agency_a_prod.ai.faq_index",
+      "endpoint": "agency-a-vs",
+      "type": "DELTA_SYNC",
+      "primary_key": "id",
+      "creator": "raj.t@agency-a.example"
+     }
+    ],
+    "indexes_as": "user"
+   },
+   "agents": {
+    "knowledge": [
+     {
+      "name": "Agency A triage",
+      "state": "ACTIVE",
+      "endpoint": "ka-agency-a-triage",
+      "creator": "raj.t@agency-a.example",
+      "created_time": 1790985600000
+     }
+    ],
+    "supervisors": [
+     {
+      "name": "Agency A service desk",
+      "endpoint": "mas-agency-a-desk",
+      "creator": "raj.t@agency-a.example",
+      "created_time": 1791331200000
+     }
+    ]
+   },
+   "lakebase": {
+    "instances": [],
+    "projects": [
+     {
+      "name": "agency-a-app-db",
+      "id": "projects/agency-a-app-db",
+      "pg_version": 17,
+      "owner": "raj.t@agency-a.example",
+      "last_active_time": 1791936000000,
+      "created_time": 1788566400000
+     },
+     {
+      "name": "agency-a-sandbox-db",
+      "id": "projects/agency-a-sandbox-db",
+      "pg_version": 17,
+      "owner": "mei.c@agency-a.example",
+      "last_active_time": 1789171200000,
+      "created_time": 1788998400000
+     }
+    ]
+   },
+   "notes": {}
+  },
+  "settings": {
+   "metastore": {
+    "name": "agency-metastore",
+    "region": "ap-southeast-1",
+    "cloud": "aws",
+    "privilege_model_version": "1.0",
+    "default_catalog": "agency_a_prod"
+   },
+   "max_token_lifetime_days": 90,
+   "flags": {
+    "restrict_workspace_admins": false,
+    "disable_legacy_dbfs": true,
+    "disable_legacy_access": true,
+    "ip_access_lists_enabled": true
+   },
+   "items": [
+    {
+     "area": "Security",
+     "key": "restrict_workspace_admins",
+     "label": "Restrict workspace admins",
+     "value": "Off",
+     "level": "warn",
+     "meaning": "Off: admins can make tokens for any service principal and change job owner and run as"
+    },
+    {
+     "area": "Security",
+     "key": "compliance_security_profile",
+     "label": "Compliance security profile",
+     "value": "Off",
+     "level": "neutral",
+     "meaning": "Extra controls for regulated data"
+    },
+    {
+     "area": "Security",
+     "key": "enhanced_security_monitoring",
+     "label": "Enhanced security monitoring",
+     "value": "On",
+     "level": "good",
+     "meaning": "Extra host monitoring on compute"
+    },
+    {
+     "area": "Security",
+     "key": "automatic_cluster_update",
+     "label": "Automatic cluster update",
+     "value": "Off",
+     "level": "warn",
+     "meaning": "Clusters get updates on a schedule"
+    },
+    {
+     "area": "Security",
+     "key": "tokens_enabled",
+     "label": "Personal access tokens",
+     "value": "On",
+     "level": "neutral",
+     "meaning": "Users can make personal access tokens"
+    },
+    {
+     "area": "Security",
+     "key": "web_terminal",
+     "label": "Web terminal",
+     "value": "On",
+     "level": "neutral",
+     "meaning": "Users can open a shell on a cluster"
+    },
+    {
+     "area": "Security",
+     "key": "databricks_personnel_access",
+     "label": "Databricks personnel access",
+     "value": "Off",
+     "level": "good",
+     "meaning": "Databricks staff cannot sign in to this workspace"
+    },
+    {
+     "area": "Legacy",
+     "key": "disable_legacy_dbfs",
+     "label": "Legacy DBFS access",
+     "value": "Disabled",
+     "level": "good",
+     "meaning": "DBFS root and mounts"
+    },
+    {
+     "area": "Legacy",
+     "key": "disable_legacy_access",
+     "label": "Legacy features access",
+     "value": "Disabled",
+     "level": "good",
+     "meaning": "Hive metastore and no-isolation clusters"
+    },
+    {
+     "area": "Data out",
+     "key": "sql_results_download",
+     "label": "SQL results download",
+     "value": "Allowed",
+     "level": "warn",
+     "meaning": "Download from the SQL editor and dashboards"
+    },
+    {
+     "area": "Data out",
+     "key": "enable_results_downloading",
+     "label": "Notebook results download",
+     "value": "Allowed (default)",
+     "level": "warn",
+     "meaning": "Download of notebook results"
+    },
+    {
+     "area": "Data out",
+     "key": "enable_export_notebook",
+     "label": "Notebook and file export",
+     "value": "Blocked",
+     "level": "neutral",
+     "meaning": "Export of notebooks and files"
+    },
+    {
+     "area": "Data out",
+     "key": "enable_notebook_table_clipboard",
+     "label": "Results table clipboard",
+     "value": "Allowed (default)",
+     "level": "neutral",
+     "meaning": "Copy of table results to the clipboard"
+    },
+    {
+     "area": "Data out",
+     "key": "mlflow_artifact_download",
+     "label": "MLflow run artifacts download",
+     "value": "Allowed (default)",
+     "level": "neutral",
+     "meaning": "Download of MLflow run artifacts in the UI"
+    },
+    {
+     "area": "Data in",
+     "key": "upload_data_ui",
+     "label": "Upload data using the UI",
+     "value": "Allowed (default)",
+     "level": "neutral",
+     "meaning": "Upload of files to tables and volumes in the UI"
+    },
+    {
+     "area": "Git folders",
+     "key": "git_url_allow_list",
+     "label": "Git URL allow list",
+     "value": "On",
+     "level": "good",
+     "meaning": "Users can use only the allowed Git URLs"
+    },
+    {
+     "area": "Git folders",
+     "key": "git_allowed_urls",
+     "label": "Allowed Git URLs",
+     "value": "https://github.com/agency-a/, https://dev.azure.com/agency-a/",
+     "level": "neutral",
+     "meaning": "URL prefixes in the allow list"
+    },
+    {
+     "area": "Git folders",
+     "key": "git_allow_list_permission",
+     "label": "Allow list permission",
+     "value": "Clone, commit and push to allowed URLs only",
+     "level": "good",
+     "meaning": "What the allow list controls"
+    },
+    {
+     "area": "Git folders",
+     "key": "repos_ipynb_output",
+     "label": "IPYNB output in commits",
+     "value": "Allowed",
+     "level": "warn",
+     "meaning": "Users can commit notebook output (.ipynb) to Git"
+    },
+    {
+     "area": "Apps",
+     "key": "enforce_git_app_deployments",
+     "label": "Only allow app deployments from Git",
+     "value": "Off",
+     "level": "neutral",
+     "meaning": "On: apps deploy from Git only"
+    },
+    {
+     "area": "Apps",
+     "key": "apps_user_api_scopes",
+     "label": "OAuth scopes for apps",
+     "value": "All APIs",
+     "level": "warn",
+     "meaning": "Scopes that apps can ask for when they act for a user"
+    },
+    {
+     "area": "Network",
+     "key": "ip_access_lists",
+     "label": "IP access lists",
+     "value": "On",
+     "level": "good",
+     "meaning": "2 lists set up"
+    }
+   ],
+   "git_allowed_urls": [
+    "https://github.com/agency-a/",
+    "https://dev.azure.com/agency-a/"
+   ],
+   "ip_access_lists": [
+    {
+     "name": "agency-office",
+     "type": "ALLOW",
+     "addresses": 3,
+     "enabled": true
+    },
+    {
+     "name": "blocked-hosts",
+     "type": "BLOCK",
+     "addresses": 1,
+     "enabled": true
+    }
+   ],
+   "global_init_scripts": [
+    {
+     "name": "install-certs.sh",
+     "enabled": true,
+     "created_by": "raj.t@agency-a.example"
+    }
+   ]
+  },
+  "uc": {
+   "read_as": "alex.t@agency-a.example",
+   "workspace_id": 3141592653589793,
+   "catalogs": [
+    {
+     "name": "agency_a_dev",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/agency_a_dev",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775779200000,
+     "schemas": 3,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-platform",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "ml-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "sp-ingest",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "agency_a_prod",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/agency_a_prod",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775865600000,
+     "schemas": 6,
+     "bindings": [
+      {
+       "workspace_id": 3141592653589793,
+       "mode": "rw"
+      },
+      {
+       "workspace_id": 1618033988749894,
+       "mode": "ro"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "bi-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "ml-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "users",
+       "privileges": [
+        "BROWSE"
+       ]
+      },
+      {
+       "principal": "sp-ingest",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "sp-dashboards",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "agency_a_sandbox",
+     "type": "Managed",
+     "owner": "alex.t@agency-a.example",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/agency_a_sandbox",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1776124800000,
+     "schemas": 2,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-platform",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "ml-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "users",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "archive_2024",
+     "type": "Managed",
+     "owner": "mei.c@agency-a.example",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/archive_2024",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775779200000,
+     "schemas": 3,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "users",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crm_federated",
+     "type": "Foreign",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": null,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775865600000,
+     "schemas": 4,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "finance_ops",
+     "type": "Managed",
+     "owner": "finance-team",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/finance_ops",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775692800000,
+     "schemas": 2,
+     "bindings": [
+      {
+       "workspace_id": 3141592653589793,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "BROWSE"
+       ]
+      },
+      {
+       "principal": "data-platform",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "bi-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "sp-dashboards",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "gis_data",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/gis_data",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775433600000,
+     "schemas": 4,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hr_restricted",
+     "type": "Managed",
+     "owner": "raj.t@agency-a.example",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/hr_restricted",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775865600000,
+     "schemas": 4,
+     "bindings": [
+      {
+       "workspace_id": 3141592653589793,
+       "mode": "ro"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "BROWSE"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ml_features",
+     "type": "Managed",
+     "owner": "ml-team",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/ml_features",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775692800000,
+     "schemas": 2,
+     "bindings": [
+      {
+       "workspace_id": 3141592653589793,
+       "mode": "rw"
+      },
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-platform",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "sp-ingest",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "partner_share",
+     "type": "Delta Sharing",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": null,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775865600000,
+     "schemas": 4,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "BROWSE"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "bi-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "procurement",
+     "type": "Managed",
+     "owner": "finance-team",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/procurement",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775692800000,
+     "schemas": 2,
+     "bindings": [
+      {
+       "workspace_id": 3141592653589793,
+       "mode": "rw"
+      },
+      {
+       "workspace_id": 1618033988749894,
+       "mode": "ro"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "bi-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_01",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_01",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_02",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_02",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_03",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_03",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_04",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_04",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_05",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_05",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_06",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_06",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_07",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_07",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 1414213562373095,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_08",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_08",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_09",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_09",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_10",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_10",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_11",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_11",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_12",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_12",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_13",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_13",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_14",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_14",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_15",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_15",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_16",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_16",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_17",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_17",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_18",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_18",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_19",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_19",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_20",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_20",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_21",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_21",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_22",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_22",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_23",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_23",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_24",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_24",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_25",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_25",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_26",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_26",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_27",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_27",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_28",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_28",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_29",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_29",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_30",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_30",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_31",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_31",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_32",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "ISOLATED",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_32",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": [
+      {
+       "workspace_id": 2718281828459045,
+       "mode": "rw"
+      }
+     ],
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_33",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_33",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "CREATE_TABLE",
+        "MODIFY",
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "project_34",
+     "type": "Managed",
+     "owner": "data-eng",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/project_34",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1775606400000,
+     "schemas": 1,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "shared_reference",
+     "type": "Managed",
+     "owner": "data-platform",
+     "isolation": "OPEN",
+     "browse_only": false,
+     "comment": null,
+     "storage_root": "s3://agency-a-uc/shared_reference",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1776124800000,
+     "schemas": 2,
+     "bindings": null,
+     "grants": [
+      {
+       "principal": "admins",
+       "privileges": [
+        "ALL_PRIVILEGES"
+       ]
+      },
+      {
+       "principal": "data-eng",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "analysts",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "bi-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "finance-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "ml-team",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      },
+      {
+       "principal": "users",
+       "privileges": [
+        "SELECT",
+        "USE_CATALOG",
+        "USE_SCHEMA"
+       ]
+      }
+     ]
+    }
+   ],
+   "models": [
+    {
+     "full_name": "agency_a_prod.ml.case_classifier",
+     "catalog": "agency_a_prod",
+     "schema": "ml",
+     "name": "case_classifier",
+     "owner": "data-science",
+     "comment": null,
+     "aliases": [
+      {
+       "alias": "champion",
+       "version": 7
+      }
+     ],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1792713600000
+    },
+    {
+     "full_name": "agency_a_prod.ml.case_assistant",
+     "catalog": "agency_a_prod",
+     "schema": "ml",
+     "name": "case_assistant",
+     "owner": "data-platform",
+     "comment": null,
+     "aliases": [
+      {
+       "alias": "champion",
+       "version": 3
+      }
+     ],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1792800000000
+    },
+    {
+     "full_name": "agency_a_prod.ml.policy_qa",
+     "catalog": "agency_a_prod",
+     "schema": "ml",
+     "name": "policy_qa",
+     "owner": "policy-team",
+     "comment": null,
+     "aliases": [
+      {
+       "alias": "champion",
+       "version": 2
+      }
+     ],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793232000000
+    },
+    {
+     "full_name": "ml_features.models.forecast",
+     "catalog": "ml_features",
+     "schema": "models",
+     "name": "forecast",
+     "owner": "finance-team",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793145600000
+    },
+    {
+     "full_name": "ml_features.models.churn",
+     "catalog": "ml_features",
+     "schema": "models",
+     "name": "churn",
+     "owner": "ml-team",
+     "comment": null,
+     "aliases": [
+      {
+       "alias": "champion",
+       "version": 4
+      },
+      {
+       "alias": "challenger",
+       "version": 5
+      }
+     ],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793404800000
+    },
+    {
+     "full_name": "ml_features.models.anomaly",
+     "catalog": "ml_features",
+     "schema": "models",
+     "name": "anomaly",
+     "owner": "ml-team",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793232000000
+    },
+    {
+     "full_name": "agency_a_dev.ml.sentiment",
+     "catalog": "agency_a_dev",
+     "schema": "ml",
+     "name": "sentiment",
+     "owner": "raj.t@agency-a.example",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793318400000
+    },
+    {
+     "full_name": "agency_a_dev.ml.case_classifier",
+     "catalog": "agency_a_dev",
+     "schema": "ml",
+     "name": "case_classifier",
+     "owner": "data-science",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1792800000000
+    },
+    {
+     "full_name": "agency_a_dev.ml.ner_tagger",
+     "catalog": "agency_a_dev",
+     "schema": "ml",
+     "name": "ner_tagger",
+     "owner": "data-science",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793232000000
+    },
+    {
+     "full_name": "agency_a_dev.ml.doc_router",
+     "catalog": "agency_a_dev",
+     "schema": "ml",
+     "name": "doc_router",
+     "owner": "data-science",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793232000000
+    },
+    {
+     "full_name": "agency_a_sandbox.alex.test_model",
+     "catalog": "agency_a_sandbox",
+     "schema": "alex",
+     "name": "test_model",
+     "owner": "alex.t@agency-a.example",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1792713600000
+    },
+    {
+     "full_name": "agency_a_sandbox.alex.rag_eval",
+     "catalog": "agency_a_sandbox",
+     "schema": "alex",
+     "name": "rag_eval",
+     "owner": "alex.t@agency-a.example",
+     "comment": null,
+     "aliases": [],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1792886400000
+    },
+    {
+     "full_name": "finance_ops.ml.budget_forecast",
+     "catalog": "finance_ops",
+     "schema": "ml",
+     "name": "budget_forecast",
+     "owner": "finance-team",
+     "comment": null,
+     "aliases": [
+      {
+       "alias": "champion",
+       "version": 6
+      }
+     ],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1792886400000
+    },
+    {
+     "full_name": "procurement.ml.vendor_risk",
+     "catalog": "procurement",
+     "schema": "ml",
+     "name": "vendor_risk",
+     "owner": "finance-team",
+     "comment": null,
+     "aliases": [
+      {
+       "alias": "champion",
+       "version": 2
+      }
+     ],
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1781654400000,
+     "updated_time": 1793232000000
+    }
+   ],
+   "secrets": [
+    {
+     "full_name": "agency_a_prod.ai.azure_openai_key",
+     "catalog": "agency_a_prod",
+     "schema": "ai",
+     "name": "azure_openai_key",
+     "owner": "data-platform",
+     "comment": null,
+     "expire_time": 1798675200000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "agency_a_prod.ai.anthropic_key",
+     "catalog": "agency_a_prod",
+     "schema": "ai",
+     "name": "anthropic_key",
+     "owner": "data-platform",
+     "comment": null,
+     "expire_time": 1795996800000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "agency_a_prod.ai.search_api_key",
+     "catalog": "agency_a_prod",
+     "schema": "ai",
+     "name": "search_api_key",
+     "owner": "raj.t@agency-a.example",
+     "comment": null,
+     "expire_time": null,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "agency_a_prod.ai.jira_token",
+     "catalog": "agency_a_prod",
+     "schema": "ai",
+     "name": "jira_token",
+     "owner": "raj.t@agency-a.example",
+     "comment": null,
+     "expire_time": 1790812800000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "agency_a_prod.ingest.sftp_login",
+     "catalog": "agency_a_prod",
+     "schema": "ingest",
+     "name": "sftp_login",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1794700800000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "agency_a_prod.ingest.partner_api_key",
+     "catalog": "agency_a_prod",
+     "schema": "ingest",
+     "name": "partner_api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": null,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "agency_a_dev.ai.test_key",
+     "catalog": "agency_a_dev",
+     "schema": "ai",
+     "name": "test_key",
+     "owner": "raj.t@agency-a.example",
+     "comment": null,
+     "expire_time": null,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "finance_ops.erp.service_login",
+     "catalog": "finance_ops",
+     "schema": "erp",
+     "name": "service_login",
+     "owner": "finance-team",
+     "comment": null,
+     "expire_time": 1796428800000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "ml_features.genai.vendor_api_key",
+     "catalog": "ml_features",
+     "schema": "genai",
+     "name": "vendor_api_key",
+     "owner": "ml-team",
+     "comment": null,
+     "expire_time": 1806451200000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "procurement.ingest.vendor_portal_token",
+     "catalog": "procurement",
+     "schema": "ingest",
+     "name": "vendor_portal_token",
+     "owner": "finance-team",
+     "comment": null,
+     "expire_time": null,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "gis_data.ingest.map_api_key",
+     "catalog": "gis_data",
+     "schema": "ingest",
+     "name": "map_api_key",
+     "owner": "data-platform",
+     "comment": null,
+     "expire_time": 1814313600000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "shared_reference.ingest.stats_token",
+     "catalog": "shared_reference",
+     "schema": "ingest",
+     "name": "stats_token",
+     "owner": "data-platform",
+     "comment": null,
+     "expire_time": 1801353600000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_01.ingest.api_key",
+     "catalog": "project_01",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1803168000000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_02.ingest.api_key",
+     "catalog": "project_02",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1803945600000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_03.ingest.api_key",
+     "catalog": "project_03",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1804723200000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_04.ingest.api_key",
+     "catalog": "project_04",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1805500800000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_05.ingest.api_key",
+     "catalog": "project_05",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1806278400000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_06.ingest.api_key",
+     "catalog": "project_06",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1807056000000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_07.ingest.api_key",
+     "catalog": "project_07",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1807833600000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_08.ingest.api_key",
+     "catalog": "project_08",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1808611200000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_09.ingest.api_key",
+     "catalog": "project_09",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1809388800000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    },
+    {
+     "full_name": "project_10.ingest.api_key",
+     "catalog": "project_10",
+     "schema": "ingest",
+     "name": "api_key",
+     "owner": "data-eng",
+     "comment": null,
+     "expire_time": 1810166400000,
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1779062400000,
+     "updated_time": 1789430400000
+    }
+   ],
+   "gateway": {
+    "providers": [
+     {
+      "full_name": "agency_a_prod.ai.azure_openai",
+      "catalog": "agency_a_prod",
+      "schema": "ai",
+      "name": "azure_openai",
+      "owner": "data-platform",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1782864000000,
+      "updated_time": 1783296000000,
+      "provider": "azure_openai",
+      "base_url": "https://agency-a.openai.azure.example",
+      "key_kind": "secret",
+      "key_ref": "agency_a_prod.ai.azure_openai_key",
+      "allow_all_targets": false,
+      "targets": [
+       "gpt-5",
+       "gpt-5-mini",
+       "text-embedding-3-large"
+      ],
+      "forward_headers": false
+     },
+     {
+      "full_name": "agency_a_prod.ai.anthropic",
+      "catalog": "agency_a_prod",
+      "schema": "ai",
+      "name": "anthropic",
+      "owner": "data-platform",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1785801600000,
+      "updated_time": 1786233600000,
+      "provider": "anthropic",
+      "base_url": null,
+      "key_kind": "secret",
+      "key_ref": "agency_a_prod.ai.anthropic_key",
+      "allow_all_targets": true,
+      "targets": [],
+      "forward_headers": false
+     },
+     {
+      "full_name": "ml_features.genai.bedrock",
+      "catalog": "ml_features",
+      "schema": "genai",
+      "name": "bedrock",
+      "owner": "ml-team",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788566400000,
+      "updated_time": 1788998400000,
+      "provider": "amazon_bedrock",
+      "base_url": null,
+      "key_kind": "credential",
+      "key_ref": "bedrock_access",
+      "allow_all_targets": false,
+      "targets": [
+       "titan-embed",
+       "llama"
+      ],
+      "forward_headers": false
+     },
+     {
+      "full_name": "agency_a_dev.ai.local_llm",
+      "catalog": "agency_a_dev",
+      "schema": "ai",
+      "name": "local_llm",
+      "owner": "raj.t@agency-a.example",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788566400000,
+      "updated_time": 1788998400000,
+      "provider": "custom",
+      "base_url": "https://llm.agency-a.example/v1",
+      "key_kind": "inline",
+      "key_ref": null,
+      "allow_all_targets": false,
+      "targets": [
+       "test"
+      ],
+      "forward_headers": true
+     }
+    ],
+    "models": [
+     {
+      "full_name": "agency_a_prod.ai.gpt_agency",
+      "catalog": "agency_a_prod",
+      "schema": "ai",
+      "name": "gpt_agency",
+      "owner": "data-platform",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788393600000,
+      "updated_time": 1788825600000,
+      "destinations": [
+       {
+        "name": "agency_a_prod.ai.azure_openai/gpt-5",
+        "type": "EXTERNAL_MODEL",
+        "traffic": 100
+       }
+      ],
+      "fallback": [
+       "agency_a_prod.ai.claude_agency"
+      ],
+      "rate_limits": [
+       {
+        "key": "endpoint",
+        "period": "minute",
+        "requests": 600,
+        "tokens": null,
+        "principal": null
+       },
+       {
+        "key": "user",
+        "period": "minute",
+        "requests": 60,
+        "tokens": null,
+        "principal": null
+       }
+      ],
+      "inference_table": "agency_a_prod.ai.gpt_agency_payload",
+      "api_types": [
+       "chat",
+       "responses"
+      ]
+     },
+     {
+      "full_name": "agency_a_prod.ai.claude_agency",
+      "catalog": "agency_a_prod",
+      "schema": "ai",
+      "name": "claude_agency",
+      "owner": "data-platform",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788393600000,
+      "updated_time": 1788825600000,
+      "destinations": [
+       {
+        "name": "agency_a_prod.ai.anthropic/claude-sonnet",
+        "type": "EXTERNAL_MODEL",
+        "traffic": 100
+       }
+      ],
+      "fallback": [],
+      "rate_limits": [
+       {
+        "key": "endpoint",
+        "period": "minute",
+        "requests": 300,
+        "tokens": null,
+        "principal": null
+       }
+      ],
+      "inference_table": "agency_a_prod.ai.claude_agency_payload",
+      "api_types": [
+       "chat"
+      ]
+     },
+     {
+      "full_name": "ml_features.genai.embed",
+      "catalog": "ml_features",
+      "schema": "genai",
+      "name": "embed",
+      "owner": "ml-team",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788566400000,
+      "updated_time": 1788998400000,
+      "destinations": [
+       {
+        "name": "ml_features.genai.bedrock/titan-embed",
+        "type": "EXTERNAL_MODEL",
+        "traffic": 100
+       }
+      ],
+      "fallback": [],
+      "rate_limits": [],
+      "inference_table": null,
+      "api_types": [
+       "embeddings"
+      ]
+     },
+     {
+      "full_name": "ml_features.genai.summarise",
+      "catalog": "ml_features",
+      "schema": "genai",
+      "name": "summarise",
+      "owner": "ml-team",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788566400000,
+      "updated_time": 1788998400000,
+      "destinations": [
+       {
+        "name": "ml_features.genai.bedrock/llama",
+        "type": "EXTERNAL_MODEL",
+        "traffic": 100
+       }
+      ],
+      "fallback": [
+       "agency_a_prod.ai.gpt_agency"
+      ],
+      "rate_limits": [
+       {
+        "key": "endpoint",
+        "period": "minute",
+        "requests": 100,
+        "tokens": null,
+        "principal": null
+       }
+      ],
+      "inference_table": null,
+      "api_types": [
+       "chat"
+      ]
+     },
+     {
+      "full_name": "agency_a_dev.ai.test_model",
+      "catalog": "agency_a_dev",
+      "schema": "ai",
+      "name": "test_model",
+      "owner": "raj.t@agency-a.example",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788566400000,
+      "updated_time": 1788998400000,
+      "destinations": [
+       {
+        "name": "agency_a_dev.ai.local_llm/test",
+        "type": "EXTERNAL_MODEL",
+        "traffic": 100
+       }
+      ],
+      "fallback": [],
+      "rate_limits": [],
+      "inference_table": null,
+      "api_types": [
+       "chat"
+      ]
+     }
+    ],
+    "mcp": [
+     {
+      "full_name": "agency_a_prod.ai.case_tools",
+      "catalog": "agency_a_prod",
+      "schema": "ai",
+      "name": "case_tools",
+      "owner": "data-platform",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788998400000,
+      "updated_time": 1789430400000,
+      "connection": "case_api",
+      "tools": [
+       "search_cases",
+       "get_case",
+       "list_documents",
+       "add_note"
+      ],
+      "rate_limits": [
+       {
+        "key": "user",
+        "period": "minute",
+        "requests": 60,
+        "tokens": null,
+        "principal": null
+       }
+      ]
+     },
+     {
+      "full_name": "agency_a_dev.ai.jira_tools",
+      "catalog": "agency_a_dev",
+      "schema": "ai",
+      "name": "jira_tools",
+      "owner": "raj.t@agency-a.example",
+      "comment": null,
+      "created_by": "alex.t@agency-a.example",
+      "created_time": 1788566400000,
+      "updated_time": 1788998400000,
+      "connection": "jira",
+      "tools": [],
+      "rate_limits": []
+     }
+    ]
+   },
+   "metastore": {
+    "external_locations": [
+     {
+      "name": "archive",
+      "url": "s3://agency-a-archive",
+      "credential": "uc_ref_role",
+      "isolation": "OPEN",
+      "read_only": true,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "dev_root",
+      "url": "s3://agency-a-uc/dev",
+      "credential": "uc_dev_role",
+      "isolation": "ISOLATED",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "landing_raw",
+      "url": "s3://agency-a-landing/raw",
+      "credential": "uc_landing_role",
+      "isolation": "ISOLATED",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "ml_scratch",
+      "url": "s3://agency-a-ml/scratch",
+      "credential": "uc_dev_role",
+      "isolation": "OPEN",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "prod_root",
+      "url": "s3://agency-a-uc/prod",
+      "credential": "uc_prod_role",
+      "isolation": "ISOLATED",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "shared_ref",
+      "url": "s3://agency-a-ref",
+      "credential": "uc_ref_role",
+      "isolation": "OPEN",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     }
+    ],
+    "storage_credentials": [
+     {
+      "name": "uc_dev_role",
+      "identity": "AWS IAM role",
+      "isolation": "ISOLATED",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "uc_landing_role",
+      "identity": "AWS IAM role",
+      "isolation": "ISOLATED",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "uc_prod_role",
+      "identity": "AWS IAM role",
+      "isolation": "ISOLATED",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "uc_ref_role",
+      "identity": "AWS IAM role",
+      "isolation": "OPEN",
+      "read_only": false,
+      "owner": "data-platform",
+      "comment": null
+     }
+    ],
+    "service_credentials": [
+     {
+      "name": "bedrock_access",
+      "identity": "AWS IAM role",
+      "isolation": "ISOLATED",
+      "owner": "ml-team",
+      "comment": null
+     },
+     {
+      "name": "sqs_events",
+      "identity": "AWS IAM role",
+      "isolation": "ISOLATED",
+      "owner": "data-platform",
+      "comment": null
+     }
+    ],
+    "connections": [
+     {
+      "name": "case_api",
+      "type": "HTTP",
+      "url": "https://case-api.agency-a.example/mcp",
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "crm_mysql",
+      "type": "MYSQL",
+      "url": null,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "erp_sqlserver",
+      "type": "SQLSERVER",
+      "url": null,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "jira",
+      "type": "HTTP",
+      "url": "https://jira.agency-a.example",
+      "owner": "raj.t@agency-a.example",
+      "comment": null
+     },
+     {
+      "name": "snowflake_fin",
+      "type": "SNOWFLAKE",
+      "url": null,
+      "owner": "finance-team",
+      "comment": null
+     }
+    ],
+    "shares": [
+     {
+      "name": "agency_b_ref",
+      "objects": 4,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "audit_extract",
+      "objects": 1,
+      "owner": "mei.c@agency-a.example",
+      "comment": null
+     },
+     {
+      "name": "public_stats",
+      "objects": 3,
+      "owner": "data-platform",
+      "comment": null
+     }
+    ],
+    "recipients": [
+     {
+      "name": "agency-b",
+      "type": "DATABRICKS",
+      "ip_access_list": false,
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "open-data-portal",
+      "type": "TOKEN",
+      "ip_access_list": false,
+      "owner": "data-platform",
+      "comment": null
+     }
+    ]
+   },
+   "notes": {}
+  }
+ },
+ "uc_detail": {
+  "catalogs": {
+   "agency_a_prod": {
+    "catalog": "agency_a_prod",
+    "schemas": [
+     {
+      "name": "00_landing",
+      "owner": "data-eng",
+      "comment": null
+     },
+     {
+      "name": "01_bronze",
+      "owner": "data-eng",
+      "comment": null
+     },
+     {
+      "name": "02_silver",
+      "owner": "data-eng",
+      "comment": null
+     },
+     {
+      "name": "03_gold",
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "ai",
+      "owner": "data-platform",
+      "comment": null
+     },
+     {
+      "name": "ml",
+      "owner": "ml-team",
+      "comment": null
+     }
+    ],
+    "assets": [
+     {
+      "schema": "00_landing",
+      "name": "partner_drops",
+      "kind": "volume",
+      "sub": "managed"
+     },
+     {
+      "schema": "00_landing",
+      "name": "raw_files",
+      "kind": "volume",
+      "sub": "managed"
+     },
+     {
+      "schema": "00_landing",
+      "name": "scans",
+      "kind": "volume",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "addresses_clean_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "addresses_clean_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "agency_units_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "agency_units_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "application_steps_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "applications_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "appointment_slots_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "appointments_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "appointments_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "audit_trail_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "calendar_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_documents_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_documents_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_events_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_events_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_links_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_links_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_notes_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_notes_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_parties_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_parties_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_status_history_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "case_status_history_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "complaint_categories_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "complaints_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "contacts_clean_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "contacts_clean_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "districts_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "fee_waivers_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "feedback_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "fees_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "holidays_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "inspection_findings_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "inspections_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "legacy_cases",
+      "kind": "table",
+      "sub": "external"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "legacy_parties",
+      "kind": "table",
+      "sub": "external"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "officer_assignments_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "officer_assignments_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "officer_teams_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "officer_teams_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "payment_methods_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "payments_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "permit_conditions_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "permits_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "postal_codes_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "property_owners_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "property_units_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "refunds_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "sla_breaches_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "sla_targets_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "survey_answers_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "surveys_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "vendor_contracts_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "vendors_raw",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "01_bronze",
+      "name": "checkpoints",
+      "kind": "volume",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "addresses_clean",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "agency_units",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "application_steps",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "applications",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "appointment_slots",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "appointments",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "audit_trail",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "calendar",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_documents",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_events",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_links",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_notes",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_parties",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_status_history",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "complaint_categories",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "complaints",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "contacts_clean",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "districts",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "documents_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "02_silver",
+      "name": "events_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "02_silver",
+      "name": "fee_waivers",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "feedback",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "fees",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "holidays",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "inspection_findings",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "inspections",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "officer_assignments",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "officer_teams",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "payment_methods",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "payments",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "payments_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "02_silver",
+      "name": "permit_conditions",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "permits",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "postal_codes",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "property_owners",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "property_units",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "refunds",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "sla_breaches",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "sla_targets",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "status_stream",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "02_silver",
+      "name": "survey_answers",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "surveys",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "vendor_contracts",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "vendors",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "02_silver",
+      "name": "case_owner_view",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "02_silver",
+      "name": "daily_case_counts",
+      "kind": "view",
+      "sub": "materialized"
+     },
+     {
+      "schema": "02_silver",
+      "name": "inspections_view",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "02_silver",
+      "name": "officer_load",
+      "kind": "view",
+      "sub": "materialized"
+     },
+     {
+      "schema": "02_silver",
+      "name": "open_cases",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "02_silver",
+      "name": "payments_view",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fiscal_year",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "03_gold",
+      "name": "mask_id_number",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "03_gold",
+      "name": "mask_phone",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "03_gold",
+      "name": "sla_days",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "03_gold",
+      "name": "to_sgt",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "03_gold",
+      "name": "working_days",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_addresses_clean",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_agency_units",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_appointment_slots",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_appointments",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_case_documents",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_case_events",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_case_links",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_case_notes",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_case_parties",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_case_status_history",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_contacts_clean",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_fee_waivers",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_fees",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_inspection_findings",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_inspections",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_officer_assignments",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_officer_teams",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_payment_methods",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_payments",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_permit_conditions",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_permits",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "fact_refunds",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "03_gold",
+      "name": "case_metrics",
+      "kind": "view",
+      "sub": "metric"
+     },
+     {
+      "schema": "03_gold",
+      "name": "kpi_daily",
+      "kind": "view",
+      "sub": "materialized"
+     },
+     {
+      "schema": "03_gold",
+      "name": "kpi_monthly",
+      "kind": "view",
+      "sub": "materialized"
+     },
+     {
+      "schema": "03_gold",
+      "name": "kpi_weekly",
+      "kind": "view",
+      "sub": "materialized"
+     },
+     {
+      "schema": "03_gold",
+      "name": "payment_metrics",
+      "kind": "view",
+      "sub": "metric"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_addresses_clean",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_agency_units",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_appointments",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_case_documents",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_case_events",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_case_links",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_case_notes",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_case_parties",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_case_status_history",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_contacts_clean",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_officer_assignments",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "rpt_officer_teams",
+      "kind": "view",
+      "sub": "standard"
+     },
+     {
+      "schema": "03_gold",
+      "name": "sla_summary",
+      "kind": "view",
+      "sub": "materialized"
+     },
+     {
+      "schema": "ai",
+      "name": "chunk_text",
+      "kind": "function",
+      "sub": "Python"
+     },
+     {
+      "schema": "ai",
+      "name": "mask_email",
+      "kind": "function",
+      "sub": "SQL"
+     },
+     {
+      "schema": "ai",
+      "name": "agent_feedback",
+      "kind": "table",
+      "sub": "streaming"
+     },
+     {
+      "schema": "ai",
+      "name": "case_chunks",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ai",
+      "name": "source_docs",
+      "kind": "volume",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "score_case",
+      "kind": "function",
+      "sub": "Python"
+     },
+     {
+      "schema": "ml",
+      "name": "drift_stats",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "eval_results",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "features_case",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "features_officer",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "labels",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "scoring_input",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "scoring_output",
+      "kind": "table",
+      "sub": "managed"
+     },
+     {
+      "schema": "ml",
+      "name": "training_set",
+      "kind": "table",
+      "sub": "managed"
+     }
+    ],
+    "notes": {}
+   }
+  },
+  "assets": {
+   "agency_a_prod.02_silver.case_events": {
+    "kind": "table",
+    "sub": "managed",
+    "full_name": "agency_a_prod.02_silver.case_events",
+    "format": "DELTA",
+    "owner": "data-eng",
+    "columns": 23,
+    "masked_columns": 2,
+    "row_filter": null,
+    "pipeline_id": "d7749148-dd02-5c09-89ff-51189c8ab40a",
+    "storage": "managed",
+    "comment": "One row for each case event, cleaned from bronze.",
+    "created_by": "sp-ingest",
+    "created_time": 1772496000000,
+    "updated_by": "sp-ingest",
+    "updated_time": 1791996480000
+   },
+   "agency_a_prod.ai.chunk_text": {
+    "kind": "function",
+    "sub": "Python",
+    "full_name": "agency_a_prod.ai.chunk_text",
+    "parameters": [
+     {
+      "name": "text",
+      "type": "STRING"
+     },
+     {
+      "name": "size",
+      "type": "INT"
+     }
+    ],
+    "returns": "ARRAY<STRING>",
+    "deterministic": true,
+    "security": "DEFINER",
+    "data_access": "NO_SQL",
+    "owner": "data-platform",
+    "comment": "Splits text into chunks for the case assistant.",
+    "created_by": "alex.t@agency-a.example",
+    "created_time": 1788307200000,
+    "updated_time": 1788307200000
+   },
+   "_table": {
+    "kind": "table",
+    "sub": "managed",
+    "full_name": "",
+    "format": "DELTA",
+    "owner": "data-eng",
+    "columns": 12,
+    "masked_columns": 0,
+    "row_filter": null,
+    "pipeline_id": null,
+    "storage": "managed",
+    "comment": null,
+    "created_by": "raj.t@agency-a.example",
+    "created_time": 1784246400000,
+    "updated_by": "raj.t@agency-a.example",
+    "updated_time": 1791849600000
+   },
+   "_view": {
+    "kind": "view",
+    "sub": "standard",
+    "full_name": "",
+    "format": null,
+    "owner": "data-platform",
+    "columns": 8,
+    "masked_columns": 0,
+    "row_filter": null,
+    "pipeline_id": null,
+    "storage": "managed",
+    "comment": null,
+    "created_by": "raj.t@agency-a.example",
+    "created_time": 1786838400000,
+    "updated_by": "raj.t@agency-a.example",
+    "updated_time": 1791590400000
+   },
+   "_function": {
+    "kind": "function",
+    "sub": "SQL",
+    "full_name": "",
+    "parameters": [
+     {
+      "name": "value",
+      "type": "STRING"
+     }
+    ],
+    "returns": "STRING",
+    "deterministic": true,
+    "security": "DEFINER",
+    "data_access": "CONTAINS_SQL",
+    "owner": "data-platform",
+    "comment": null,
+    "created_by": "raj.t@agency-a.example",
+    "created_time": 1785974400000,
+    "updated_time": 1785974400000
+   },
+   "_volume": {
+    "kind": "volume",
+    "sub": "managed",
+    "full_name": "",
+    "storage": "s3://agency-a-uc/volumes/sample",
+    "owner": "data-eng",
+    "comment": null,
+    "created_by": "raj.t@agency-a.example",
+    "created_time": 1785110400000,
+    "updated_time": 1791936000000
+   }
+  },
+  "versions": {
+   "agency_a_prod.ml.case_classifier": [
+    {
+     "version": 7,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1790380800000,
+     "run_id": "6d4cfecf",
+     "comment": null
+    },
+    {
+     "version": 6,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1789171200000,
+     "run_id": "532eb610",
+     "comment": null
+    },
+    {
+     "version": 5,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1787961600000,
+     "run_id": "723fe741",
+     "comment": null
+    },
+    {
+     "version": 4,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1786752000000,
+     "run_id": "a32e3541",
+     "comment": null
+    },
+    {
+     "version": 3,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1785542400000,
+     "run_id": "d5b5f45c",
+     "comment": null
+    },
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1784332800000,
+     "run_id": "32cf41ce",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "c4bed3af",
+     "comment": null
+    }
+   ],
+   "agency_a_prod.ml.case_assistant": [
+    {
+     "version": 3,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1785542400000,
+     "run_id": "3934d001",
+     "comment": null
+    },
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1784332800000,
+     "run_id": "1863206d",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "fdfcfcee",
+     "comment": null
+    }
+   ],
+   "agency_a_prod.ml.policy_qa": [
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1784332800000,
+     "run_id": "d313f145",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "4e404b73",
+     "comment": null
+    }
+   ],
+   "ml_features.models.forecast": [
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1784332800000,
+     "run_id": "f97fc215",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "97dd3bde",
+     "comment": null
+    }
+   ],
+   "ml_features.models.churn": [
+    {
+     "version": 5,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1787961600000,
+     "run_id": "698a0dfa",
+     "comment": null
+    },
+    {
+     "version": 4,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1786752000000,
+     "run_id": "a45e9a47",
+     "comment": null
+    },
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1784332800000,
+     "run_id": "479dcbba",
+     "comment": null
+    }
+   ],
+   "ml_features.models.anomaly": [
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1783123200000,
+     "run_id": "ea82176e",
+     "comment": null
+    }
+   ],
+   "agency_a_dev.ml.sentiment": [
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1783123200000,
+     "run_id": "3acb005d",
+     "comment": null
+    }
+   ],
+   "agency_a_dev.ml.case_classifier": [
+    {
+     "version": 9,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1792800000000,
+     "run_id": "4da3571b",
+     "comment": null
+    },
+    {
+     "version": 8,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1791590400000,
+     "run_id": "7801f67e",
+     "comment": null
+    },
+    {
+     "version": 7,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1790380800000,
+     "run_id": "cb7369b8",
+     "comment": null
+    },
+    {
+     "version": 6,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1789171200000,
+     "run_id": "bc63454a",
+     "comment": null
+    },
+    {
+     "version": 5,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1787961600000,
+     "run_id": "7b3cb488",
+     "comment": null
+    },
+    {
+     "version": 4,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1786752000000,
+     "run_id": "9d6d71fd",
+     "comment": null
+    },
+    {
+     "version": 3,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1785542400000,
+     "run_id": "7494eee1",
+     "comment": null
+    },
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1784332800000,
+     "run_id": "b10c5e41",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "b071f3f4",
+     "comment": null
+    }
+   ],
+   "agency_a_dev.ml.ner_tagger": [
+    {
+     "version": 4,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1786752000000,
+     "run_id": "bece1a93",
+     "comment": null
+    },
+    {
+     "version": 3,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1785542400000,
+     "run_id": "8fead7ed",
+     "comment": null
+    },
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1784332800000,
+     "run_id": "c503c367",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "62aa317a",
+     "comment": null
+    }
+   ],
+   "agency_a_dev.ml.doc_router": [
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1784332800000,
+     "run_id": "cfdadd3b",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "0f12a5a3",
+     "comment": null
+    }
+   ],
+   "agency_a_sandbox.alex.test_model": [
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1783123200000,
+     "run_id": "1e7a4777",
+     "comment": null
+    }
+   ],
+   "agency_a_sandbox.alex.rag_eval": [
+    {
+     "version": 3,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1785542400000,
+     "run_id": "473ee413",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "9337b531",
+     "comment": null
+    }
+   ],
+   "finance_ops.ml.budget_forecast": [
+    {
+     "version": 6,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1789171200000,
+     "run_id": "0d03848a",
+     "comment": null
+    },
+    {
+     "version": 5,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1787961600000,
+     "run_id": "8cc3f8c4",
+     "comment": null
+    },
+    {
+     "version": 4,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1786752000000,
+     "run_id": "51aac90c",
+     "comment": null
+    },
+    {
+     "version": 3,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1785542400000,
+     "run_id": "73047e7c",
+     "comment": null
+    },
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1784332800000,
+     "run_id": "7a3b0f91",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "d4ffd6c8",
+     "comment": null
+    }
+   ],
+   "procurement.ml.vendor_risk": [
+    {
+     "version": 2,
+     "status": "READY",
+     "created_by": "sp-train",
+     "created_time": 1784332800000,
+     "run_id": "79ba15b6",
+     "comment": null
+    },
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1783123200000,
+     "run_id": "50ddbd76",
+     "comment": null
+    }
+   ],
+   "_default": [
+    {
+     "version": 1,
+     "status": "READY",
+     "created_by": "raj.t@agency-a.example",
+     "created_time": 1789430400000,
+     "run_id": "0a1b2c3d",
+     "comment": null
+    }
+   ]
+  }
+ }
+}

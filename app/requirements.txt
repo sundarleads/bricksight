@@ -1,0 +1,6 @@
+# Bricksight app packages. Exact versions (spec/decisions/001 and 002).
+databricks-sdk==0.152.0
+fastapi==0.142.4
+starlette==1.8.0
+pydantic==2.14.1
+uvicorn==0.54.0

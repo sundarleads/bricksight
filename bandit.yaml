@@ -1,0 +1,6 @@
+# Bandit security scan settings.
+# The deploy script runs the Databricks CLI with a fixed argument list and no shell.
+skips: ["B404", "B603", "B607"]
+# The sample data generator writes synthetic data only. Its field names (for example
+# max_token_lifetime_days) look like secrets to bandit, but they hold no secret.
+exclude_dirs: ["scripts/make_mock_data.py"]
