@@ -11,10 +11,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Any
 
-from . import mock
+from . import mock, mock_fail
 from .config import Settings, get_settings
 from .progress import SECTIONS, USER_SECTIONS, ReadContext, RefreshRun
 from .readers import LIVE_READERS
+from .readers.zero_trust import RULES as ZERO_TRUST_RULES
 from .safe import reason_for
 
 SECTION_WORKERS = len(SECTIONS)
@@ -119,6 +120,9 @@ class RefreshManager:
         return list(self._calls_pool.map(fn, items))
 
     def _mock_section(self, ctx: ReadContext, section: str) -> dict[str, Any]:
+        fail = dict(self.settings.mock_fail).get(section)
+        if fail:
+            raise mock_fail.error_for(section, fail)
         data = mock.load()
         calls = int(data["calls"].get(section, 5))
         ctx.plan(calls)
@@ -128,7 +132,10 @@ class RefreshManager:
         for _ in range(calls):
             time.sleep(step)
             ctx.tick()
-        return data["sections"][section]
+        out = data["sections"][section]
+        if section == "zerotrust":
+            out["rules"] = ZERO_TRUST_RULES
+        return out
 
     # Queries
     def get_run(self, refresh_id: str) -> RefreshRun | None:

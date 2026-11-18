@@ -12,9 +12,9 @@ from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import Any
 
-SECTIONS: tuple[str, ...] = ("me", "identity", "compute", "jobs", "secrets", "ai", "settings", "uc")
-# Sections that Databricks answers for the caller only. The runner keeps one copy for each user.
-USER_SECTIONS: frozenset[str] = frozenset({"me", "uc"})
+SECTIONS: tuple[str, ...] = ("me", "identity", "compute", "jobs", "secrets", "ai", "settings", "uc", "zerotrust", "cost")
+# Sections read as the logged-in user. The runner keeps one copy for each user.
+USER_SECTIONS: frozenset[str] = frozenset({"me", "uc", "zerotrust", "cost"})
 LABELS: dict[str, str] = {
     "me": "Me",
     "identity": "Identity",
@@ -24,6 +24,8 @@ LABELS: dict[str, str] = {
     "ai": "AI & apps",
     "settings": "Settings",
     "uc": "Unity Catalog",
+    "zerotrust": "Zero Trust",
+    "cost": "Cost",
 }
 # First guess of SDK calls per section. Later refreshes use the last real count.
 DEFAULT_PLAN = 5

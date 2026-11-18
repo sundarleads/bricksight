@@ -19,18 +19,28 @@ const TONES: Record<string, Tone> = {
   person: { bg: "#E6E3FF", num: "#3B2DB8", text: "#2A1F8A", accent: "#3B2DB8" },
 };
 
-function Tile({ tone, value, title, children }: { tone: Tone; value: ReactNode; title: ReactNode; children: ReactNode }) {
+// A tile with no data: grey, with one line that names the tab that gives the reason.
+const GREY: Tone = { bg: "#F1F2F6", num: "#5A5E78", text: "#5A5E78", accent: "#9A9DB2" };
+
+function Tile({ tone, value, title, children, unread }: { tone: Tone; value: ReactNode; title: ReactNode; children: ReactNode; unread?: string }) {
+  const t = unread ? GREY : tone;
   return (
-    <div className="flex h-[150px] flex-col rounded-xl px-4 py-3.5 2xl:h-[132px] 2xl:py-3" style={{ background: tone.bg }}>
-      <div className="font-mono text-[30px] leading-[1.1]" style={{ color: tone.num }}>
-        {value}
+    <div className="flex h-[150px] flex-col rounded-xl px-4 py-3.5 2xl:h-[132px] 2xl:py-3" style={{ background: t.bg }}>
+      <div className={unread ? "text-base font-semibold leading-[1.6]" : "font-mono text-[30px] leading-[1.1]"} style={{ color: t.num }}>
+        {unread ? "Not available" : value}
       </div>
-      <div className="mt-1 min-h-9 text-[13px] font-medium" style={{ color: tone.text }}>
+      <div className="mt-1 min-h-9 text-[13px] font-medium" style={{ color: t.text }}>
         {title}
       </div>
-      <div className="mt-auto">{children}</div>
+      <div className="mt-auto">{unread ? <p className="pb-0.5 text-xs text-muted">{unread}</p> : children}</div>
     </div>
   );
+}
+
+/** The grey line of a tile with no data. */
+function unreadLine(tabs: string[]): string {
+  const many = tabs.length > 1;
+  return `${tabs.join(" and ")} ${many ? "were" : "was"} not read. The ${many ? "tabs give" : "tab gives"} the reason.`;
 }
 
 function Slider(props: { tone: Tone; min: number; max: number; value: number; unit: string; label: string; onChange: (v: number) => void }) {
@@ -74,8 +84,12 @@ interface Props {
 
 /** No heading: the colours and titles identify the tiles. */
 export function Attention(p: Props) {
-  const na = <span className="text-base">Not available</span>;
+  const na = null;
   const wait = <Placeholder className="h-7 w-10" />;
+  const noTokenList = p.secrets?.tokens_available === false;
+  const expireUnread = [p.missing.identity && "Identity", (p.missing.secrets || noTokenList) && "Secrets"].filter(Boolean) as string[];
+  const secretsUnread = p.missing.secrets || noTokenList ? ["Secrets"] : [];
+  const jobsUnread = p.missing.jobs ? ["Jobs"] : [];
 
   let expiring: ReactNode = wait;
   const noTokens = p.secrets?.tokens_available === false;
@@ -101,16 +115,16 @@ export function Attention(p: Props) {
   return (
     <section aria-label="Needs attention" className="flex-none">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Tile tone={TONES.expire} value={expiring} title={`Secrets and tokens expire within ${p.expireDays} days`}>
+        <Tile tone={TONES.expire} value={expiring} unread={expireUnread.length ? unreadLine(expireUnread) : undefined} title={`Secrets and tokens expire within ${p.expireDays} days`}>
           <Slider tone={TONES.expire} min={7} max={90} value={p.expireDays} unit="day" label="Expiry window" onChange={p.onExpire} />
         </Tile>
-        <Tile tone={TONES.fail} value={failures} title={`Job failures in the last ${p.failDays} ${p.failDays === 1 ? "day" : "days"}`}>
+        <Tile tone={TONES.fail} value={failures} unread={jobsUnread.length ? unreadLine(jobsUnread) : undefined} title={`Job failures in the last ${p.failDays} ${p.failDays === 1 ? "day" : "days"}`}>
           <Slider tone={TONES.fail} min={1} max={30} value={p.failDays} unit="day" label="Failure window" onChange={p.onFail} />
         </Tile>
-        <Tile tone={TONES.unused} value={unused} title={`Tokens not used for ${p.unusedDays} days`}>
+        <Tile tone={TONES.unused} value={unused} unread={secretsUnread.length ? unreadLine(secretsUnread) : undefined} title={`Tokens not used for ${p.unusedDays} days`}>
           <Slider tone={TONES.unused} min={1} max={100} value={p.unusedDays} unit="day" label="Unused window" onChange={p.onUnused} />
         </Tile>
-        <Tile tone={TONES.person} value={person} title="Jobs that run as a person">
+        <Tile tone={TONES.person} value={person} unread={jobsUnread.length ? unreadLine(jobsUnread) : undefined} title="Jobs that run as a person">
           <p className="pb-0.5 text-xs" style={{ color: TONES.person.text }}>
             No time window. A job should run as a service principal.
           </p>

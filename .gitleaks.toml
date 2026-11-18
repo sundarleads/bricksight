@@ -1,0 +1,7 @@
+# gitleaks settings. app/vendor is third-party package code: it has key format markers, not keys.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Third-party packages in app/vendor"
+paths = ['''app/vendor/''']

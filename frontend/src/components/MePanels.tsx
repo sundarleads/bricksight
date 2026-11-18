@@ -1,3 +1,4 @@
+import { sentence } from "@/lib/needs";
 import { Badge } from "@/components/ui/badge";
 import { Card, Placeholder } from "@/components/ui/card";
 import { daysUntil, entitlementList, plural } from "@/lib/format";
@@ -44,7 +45,7 @@ export function MePanel({ me, error, workspace }: { me?: MeData; error?: string;
       <h1 className="text-xl font-semibold tracking-tight">{me ? `Welcome, ${me.first_name}` : "Welcome"}</h1>
       <p className="mt-0.5 text-xs text-muted">Here is the state of {workspace ?? "this workspace"} today.</p>
       <div className="my-4 h-px bg-line-soft" />
-      {error && <p className="text-sm text-muted">Your details are not available: {error}.</p>}
+      {error && <p className="text-sm text-muted">Your details are not available: {sentence(error)}</p>}
       {!error && (
         <>
           <div className="flex flex-col gap-3">

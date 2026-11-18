@@ -17,6 +17,12 @@ from .safe import SqlReadError
 
 # Query tags for cost attribution in system.query.history. Keys must not contain , : - / = or .
 QUERY_TAGS = [QueryTag(key="app", value="bricksight"), QueryTag(key="section", value="unity_catalog")]
+
+
+def _tags(section: str) -> list[QueryTag]:
+    return [QueryTag(key="app", value="bricksight"), QueryTag(key="section", value=section)]
+
+
 # Gives a stopped serverless warehouse time to start. After this, the read stops.
 WAIT_SECONDS = 120
 _DONE = {StatementState.SUCCEEDED, StatementState.FAILED, StatementState.CANCELED, StatementState.CLOSED}
@@ -30,15 +36,18 @@ def enabled() -> bool:
     return bool(warehouse_id())
 
 
-def query(u: WorkspaceClient, statement: str, **params: str) -> list[dict[str, str | None]]:
-    """Run one SELECT as the user. Return the rows as dicts. Raise SqlReadError with the reason."""
+def query(u: WorkspaceClient, statement: str, section: str = "unity_catalog", **params: str) -> list[dict[str, str | None]]:
+    """Run one SELECT as the user. Return the rows as dicts. Raise SqlReadError with the reason.
+
+    `section` is the query tag value, so system.query.history shows which part of the app ran the query.
+    """
     resp = u.statement_execution.execute_statement(
         statement=statement,
         warehouse_id=warehouse_id(),
         wait_timeout="30s",
         disposition=Disposition.INLINE,
         format=Format.JSON_ARRAY,
-        query_tags=QUERY_TAGS,
+        query_tags=QUERY_TAGS if section == "unity_catalog" else _tags(section),
         parameters=[StatementParameterListItem(name=k, value=v) for k, v in params.items()] or None,
     )
     start = time.monotonic()
@@ -49,9 +58,10 @@ def query(u: WorkspaceClient, statement: str, **params: str) -> list[dict[str, s
         time.sleep(1)
         resp = u.statement_execution.get_statement(resp.statement_id)
     if not resp.status or resp.status.state != StatementState.SUCCEEDED:
-        error = resp.status.error.message if resp.status and resp.status.error else "the statement did not finish"
-        raise SqlReadError(f"SQL read failed: {error.splitlines()[0][:200]}")
-    names = [c.name.lower() for c in resp.manifest.schema.columns] if resp.manifest and resp.manifest.schema else []
+        error = (resp.status.error.message if resp.status and resp.status.error else None) or "the statement did not finish"
+        raise SqlReadError(f"SQL read failed: {(error.splitlines() or [error])[0][:200]}")
+    columns = resp.manifest.schema.columns if resp.manifest and resp.manifest.schema else None
+    names = [(c.name or "").lower() for c in columns or []]
     data = list(resp.result.data_array or []) if resp.result else []
     chunks = resp.manifest.total_chunk_count if resp.manifest and resp.manifest.total_chunk_count else 1
     for n in range(1, chunks):

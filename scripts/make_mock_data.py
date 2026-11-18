@@ -968,7 +968,6 @@ for i in range(1, 35):
             {"admins": "all", "data-eng": "write" if i % 2 else "read", "analysts": "read" if i % 5 == 0 else None},
         )
     )
-TYPES_UC = {"Managed": "Managed", "Foreign": "Foreign", "Delta Sharing": "Delta Sharing"}
 uc_catalogs = []
 for name, ctype, owner, bind, access in NAMED:
     grants = [{"principal": "users" if p == "users" else p, "privileges": PRIVS[lv]} for p, lv in access.items() if lv]
@@ -1511,11 +1510,16 @@ uc_detail = {
     },
 }
 
+
 # AI and apps. No key, prompt or space content.
 def acl(*pairs):
     out = []
     for principal, level in pairs:
-        kind = "group" if "@" not in principal and not principal.startswith("app-") else ("service_principal" if principal.startswith("app-") else "user")
+        kind = (
+            "group"
+            if "@" not in principal and not principal.startswith("app-")
+            else ("service_principal" if principal.startswith("app-") else "user")
+        )
         out.append({"principal": principal, "type": kind, "level": level, "inherited": False})
     return out
 
@@ -1524,42 +1528,145 @@ def gateway(usage=False, inference=False, guardrails=False, rate_limits=0):
     return {"usage": usage, "inference": inference, "guardrails": guardrails, "rate_limits": rate_limits}
 
 
-def endpoint(name, kind, serves, provider=None, ready="READY", key=None, gw=None, perms=(), creator="raj.t", days=-40, task="llm/v1/chat"):
+def endpoint(
+    name, kind, serves, provider=None, ready="READY", key=None, gw=None, perms=(), creator="raj.t", days=-40, task="llm/v1/chat"
+):
     return {
-        "name": name, "id": "ep-" + name, "kind": kind, "provider": provider, "serves": serves, "task": task,
-        "ready": ready, "update": "NOT_UPDATING", "key": key, "gateway": gw or gateway(),
-        "creator": email(creator), "created_time": at(days), "permissions": acl(*perms),
+        "name": name,
+        "id": "ep-" + name,
+        "kind": kind,
+        "provider": provider,
+        "serves": serves,
+        "task": task,
+        "ready": ready,
+        "update": "NOT_UPDATING",
+        "key": key,
+        "gateway": gw or gateway(),
+        "creator": email(creator),
+        "created_time": at(days),
+        "permissions": acl(*perms),
     }
 
 
 ai = {
     "endpoints": [
-        endpoint("agency-a-chat", "external", "gpt-5", "openai", key="secret", perms=[("users", "CAN_QUERY"), ("data-eng", "CAN_MANAGE")], days=-41),
-        endpoint("agency-a-claims-model", "custom", "agency_a_prod.ml.claims v4", perms=[("data-eng", "CAN_MANAGE"), ("claims-team", "CAN_QUERY")], creator="mei.c", task=None),
-        endpoint("agency-a-embed", "external", "text-embedding-3-large", "azure_openai", key="secret", perms=[("ml-team", "CAN_MANAGE")], task="llm/v1/embeddings"),
-        endpoint("agency-a-fraud-score", "custom", "agency_a_prod.ml.fraud v7", ready="NOT_READY", gw=gateway(usage=True, inference=True), perms=[("data-eng", "CAN_MANAGE")], task=None),
-        endpoint("agency-a-legacy-llm", "external", "claude-sonnet", "anthropic", key="plain", perms=[("ml-team", "CAN_MANAGE"), ("analysts", "CAN_QUERY")], creator="alex.t", days=-120),
-        endpoint("agency-a-rag-agent", "agent", "agency_a_prod.ai.rag_agent v3", perms=[("users", "CAN_QUERY"), ("ml-team", "CAN_MANAGE")], task="agent/v1/responses"),
-        endpoint("agency-a-summarise", "foundation", "system.ai.llama_4_maverick", gw=gateway(usage=True, rate_limits=1), perms=[("analysts", "CAN_QUERY")]),
-        endpoint("ka-agency-a-triage", "agent", "Knowledge assistant", perms=[("support-team", "CAN_QUERY")], task="agent/v1/responses", days=-12),
+        endpoint(
+            "agency-a-chat",
+            "external",
+            "gpt-5",
+            "openai",
+            key="secret",
+            perms=[("users", "CAN_QUERY"), ("data-eng", "CAN_MANAGE")],
+            days=-41,
+        ),
+        endpoint(
+            "agency-a-claims-model",
+            "custom",
+            "agency_a_prod.ml.claims v4",
+            perms=[("data-eng", "CAN_MANAGE"), ("claims-team", "CAN_QUERY")],
+            creator="mei.c",
+            task=None,
+        ),
+        endpoint(
+            "agency-a-embed",
+            "external",
+            "text-embedding-3-large",
+            "azure_openai",
+            key="secret",
+            perms=[("ml-team", "CAN_MANAGE")],
+            task="llm/v1/embeddings",
+        ),
+        endpoint(
+            "agency-a-fraud-score",
+            "custom",
+            "agency_a_prod.ml.fraud v7",
+            ready="NOT_READY",
+            gw=gateway(usage=True, inference=True),
+            perms=[("data-eng", "CAN_MANAGE")],
+            task=None,
+        ),
+        endpoint(
+            "agency-a-legacy-llm",
+            "external",
+            "claude-sonnet",
+            "anthropic",
+            key="plain",
+            perms=[("ml-team", "CAN_MANAGE"), ("analysts", "CAN_QUERY")],
+            creator="alex.t",
+            days=-120,
+        ),
+        endpoint(
+            "agency-a-rag-agent",
+            "agent",
+            "agency_a_prod.ai.rag_agent v3",
+            perms=[("users", "CAN_QUERY"), ("ml-team", "CAN_MANAGE")],
+            task="agent/v1/responses",
+        ),
+        endpoint(
+            "agency-a-summarise",
+            "foundation",
+            "system.ai.llama_4_maverick",
+            gw=gateway(usage=True, rate_limits=1),
+            perms=[("analysts", "CAN_QUERY")],
+        ),
+        endpoint(
+            "ka-agency-a-triage",
+            "agent",
+            "Knowledge assistant",
+            perms=[("support-team", "CAN_QUERY")],
+            task="agent/v1/responses",
+            days=-12,
+        ),
     ],
     "apps": [
-        {"name": "agency-a-chatbot", "app_state": "RUNNING", "compute_state": "ACTIVE", "size": "MEDIUM", "creator": email("raj.t"),
-         "service_principal": "app-7c21 agency-a-chatbot", "user_scopes": ["sql", "model-serving"],
-         "resources": [{"kind": "sql_warehouse", "name": "sql-warehouse", "target": "a1b2c3d4e5f60718", "permission": "CAN_USE"},
-                       {"kind": "serving_endpoint", "name": "chat", "target": "agency-a-chat", "permission": "CAN_QUERY"},
-                       {"kind": "secret", "name": "api", "target": "agency-a / chatbot-key", "permission": "READ"}],
-         "created_time": at(-30), "updated_time": at(-3), "updater": email("raj.t"),
-         "permissions": acl(("users", "CAN_USE"), ("raj.t@agency-a.example", "CAN_MANAGE"))},
-        {"name": "agency-a-report-ui", "app_state": "UNAVAILABLE", "compute_state": "STOPPED", "size": "MEDIUM", "creator": email("mei.c"),
-         "service_principal": "app-19ab agency-a-report-ui", "user_scopes": [],
-         "resources": [{"kind": "sql_warehouse", "name": "sql-warehouse", "target": "a1b2c3d4e5f60718", "permission": "CAN_USE"}],
-         "created_time": at(-75), "updated_time": at(-60), "updater": email("mei.c"),
-         "permissions": acl(("analysts", "CAN_USE"), ("mei.c@agency-a.example", "CAN_MANAGE"))},
-        {"name": "bricksight", "app_state": "RUNNING", "compute_state": "ACTIVE", "size": "MEDIUM", "creator": email("alex.t"),
-         "service_principal": "app-2f05 bricksight", "user_scopes": ["catalog.catalogs", "catalog.schemas", "catalog.tables", "catalog.connections", "ai-gateway", "sql"],
-         "resources": [], "created_time": at(-5), "updated_time": at(-1), "updater": email("alex.t"),
-         "permissions": acl(("admins", "CAN_MANAGE"))},
+        {
+            "name": "agency-a-chatbot",
+            "app_state": "RUNNING",
+            "compute_state": "ACTIVE",
+            "size": "MEDIUM",
+            "creator": email("raj.t"),
+            "service_principal": "app-7c21 agency-a-chatbot",
+            "user_scopes": ["sql", "model-serving"],
+            "resources": [
+                {"kind": "sql_warehouse", "name": "sql-warehouse", "target": "a1b2c3d4e5f60718", "permission": "CAN_USE"},
+                {"kind": "serving_endpoint", "name": "chat", "target": "agency-a-chat", "permission": "CAN_QUERY"},
+                {"kind": "secret", "name": "api", "target": "agency-a / chatbot-key", "permission": "READ"},
+            ],
+            "created_time": at(-30),
+            "updated_time": at(-3),
+            "updater": email("raj.t"),
+            "permissions": acl(("users", "CAN_USE"), ("raj.t@agency-a.example", "CAN_MANAGE")),
+        },
+        {
+            "name": "agency-a-report-ui",
+            "app_state": "UNAVAILABLE",
+            "compute_state": "STOPPED",
+            "size": "MEDIUM",
+            "creator": email("mei.c"),
+            "service_principal": "app-19ab agency-a-report-ui",
+            "user_scopes": [],
+            "resources": [
+                {"kind": "sql_warehouse", "name": "sql-warehouse", "target": "a1b2c3d4e5f60718", "permission": "CAN_USE"}
+            ],
+            "created_time": at(-75),
+            "updated_time": at(-60),
+            "updater": email("mei.c"),
+            "permissions": acl(("analysts", "CAN_USE"), ("mei.c@agency-a.example", "CAN_MANAGE")),
+        },
+        {
+            "name": "bricksight",
+            "app_state": "RUNNING",
+            "compute_state": "ACTIVE",
+            "size": "MEDIUM",
+            "creator": email("alex.t"),
+            "service_principal": "app-2f05 bricksight",
+            "user_scopes": ["catalog.catalogs", "catalog.schemas", "catalog.tables", "catalog.connections", "ai-gateway", "sql"],
+            "resources": [],
+            "created_time": at(-5),
+            "updated_time": at(-1),
+            "updater": email("alex.t"),
+            "permissions": acl(("admins", "CAN_MANAGE")),
+        },
     ],
     "genie": [
         {"id": "01f0a1", "title": "Agency A claims questions", "warehouse_id": "a1b2c3d4e5f60718", "updated_time": at(-6)},
@@ -1567,26 +1674,194 @@ ai = {
     ],
     "vector": {
         "endpoints": [
-            {"name": "agency-a-vs", "type": "STANDARD", "state": "ONLINE", "indexes": 2, "creator": email("raj.t"), "created_time": at(-50)},
-            {"name": "agency-a-vs-test", "type": "STANDARD", "state": "ONLINE", "indexes": 0, "creator": email("mei.c"), "created_time": at(-9)},
+            {
+                "name": "agency-a-vs",
+                "type": "STANDARD",
+                "state": "ONLINE",
+                "indexes": 2,
+                "creator": email("raj.t"),
+                "created_time": at(-50),
+            },
+            {
+                "name": "agency-a-vs-test",
+                "type": "STANDARD",
+                "state": "ONLINE",
+                "indexes": 0,
+                "creator": email("mei.c"),
+                "created_time": at(-9),
+            },
         ],
         "indexes": [
-            {"name": "agency_a_prod.ai.policy_chunks_index", "endpoint": "agency-a-vs", "type": "DELTA_SYNC", "primary_key": "chunk_id", "creator": email("raj.t")},
-            {"name": "agency_a_prod.ai.faq_index", "endpoint": "agency-a-vs", "type": "DELTA_SYNC", "primary_key": "id", "creator": email("raj.t")},
+            {
+                "name": "agency_a_prod.ai.policy_chunks_index",
+                "endpoint": "agency-a-vs",
+                "type": "DELTA_SYNC",
+                "primary_key": "chunk_id",
+                "creator": email("raj.t"),
+            },
+            {
+                "name": "agency_a_prod.ai.faq_index",
+                "endpoint": "agency-a-vs",
+                "type": "DELTA_SYNC",
+                "primary_key": "id",
+                "creator": email("raj.t"),
+            },
         ],
         "indexes_as": "user",
     },
     "agents": {
-        "knowledge": [{"name": "Agency A triage", "state": "ACTIVE", "endpoint": "ka-agency-a-triage", "creator": email("raj.t"), "created_time": at(-12)}],
-        "supervisors": [{"name": "Agency A service desk", "endpoint": "mas-agency-a-desk", "creator": email("raj.t"), "created_time": at(-8)}],
+        "knowledge": [
+            {
+                "name": "Agency A triage",
+                "state": "ACTIVE",
+                "endpoint": "ka-agency-a-triage",
+                "creator": email("raj.t"),
+                "created_time": at(-12),
+            }
+        ],
+        "supervisors": [
+            {"name": "Agency A service desk", "endpoint": "mas-agency-a-desk", "creator": email("raj.t"), "created_time": at(-8)}
+        ],
     },
     "lakebase": {
         "instances": [],
         "projects": [
-            {"name": "agency-a-app-db", "id": "projects/agency-a-app-db", "pg_version": 17, "owner": email("raj.t"), "last_active_time": at(-1), "created_time": at(-40)},
-            {"name": "agency-a-sandbox-db", "id": "projects/agency-a-sandbox-db", "pg_version": 17, "owner": email("mei.c"), "last_active_time": at(-33), "created_time": at(-35)},
+            {
+                "name": "agency-a-app-db",
+                "id": "projects/agency-a-app-db",
+                "pg_version": 17,
+                "owner": email("raj.t"),
+                "last_active_time": at(-1),
+                "created_time": at(-40),
+            },
+            {
+                "name": "agency-a-sandbox-db",
+                "id": "projects/agency-a-sandbox-db",
+                "pg_version": 17,
+                "owner": email("mei.c"),
+                "last_active_time": at(-33),
+                "created_time": at(-35),
+            },
         ],
     },
+    "notes": {},
+}
+
+# Zero Trust: audit events of the last 30 days. IP addresses are documentation ranges (RFC 5737).
+zt_events = []
+
+
+def zt(rule, days, who, ip, action, detail=None):
+    zt_events.append(
+        {"rule": rule, "event_time": at(days), "user": email(who) if who else None, "ip": ip, "action": action, "detail": detail}
+    )
+
+
+for k in range(3):
+    zt("ZT01", -0.2 - k * 0.0007, "farah.p", "203.0.113.24", "login", "Status 401")
+zt("ZT01", -9, "omar.g", "198.51.100.7", "samlLogin", "Status 403")
+zt("ZT02", -1.4, "hana.l", "203.0.113.88", "samlLogin")
+zt("ZT02", -5.6, "lina.b", "198.51.100.42", "oidcBrowserLogin")
+zt("ZT03", -0.9, "raj.t", "192.0.2.15", "generateDbToken", "Expires 2027-01-12")
+zt("ZT03", -3.2, "dev.k", "192.0.2.31", "generateDbToken", "No expiry")
+zt("ZT03", -12, "mei.c", "192.0.2.15", "generateDbToken", "Expires 2026-12-01")
+zt("ZT04", -2.1, ME, "192.0.2.10", "addPrincipalToGroup", email("tan.k"))
+for k, name in enumerate(["prod.sales", "prod", "dev.sandbox", "prod.finance", "archive_2024"]):
+    zt("ZT05", -0.5 - k * 1.3, "mei.c" if k % 2 else ME, "192.0.2.10", "updatePermissions", name)
+zt("ZT06", -16, "kumar.n", "192.0.2.77", "downloadQueryResult", "csv")
+zt("ZT07", -18, "etl-runner", "203.0.113.200", "tokenLogin")
+zt_events[-1]["user"] = "etl-runner-sp"
+zt_events.sort(key=lambda e: (e["rule"], -e["event_time"]))
+
+# Logins in the last 90 days: every active user except 3.
+no_login = {"uma.p", "xin.m", "bella.c"}
+zt_logins = [
+    {"user": u["user_name"], "last_login_time": at(-(i % 20) - 0.3)}
+    for i, u in enumerate(users)
+    if u["active"] and u["user_name"].split("@")[0] not in no_login
+]
+zero_trust = {
+    "workspace_id": str(WS_IDS["agency-a-prod"]),
+    "rules": None,
+    "events": zt_events,
+    "logins": zt_logins,
+    "alerts": [
+        {
+            "rule": "ZT01",
+            "name": "ZT01 Failed logins",
+            "state": "TRIGGERED",
+            "paused": False,
+            "schedule": "0 0/15 * * * ?",
+            "run_as": email(ME),
+            "owner": email(ME),
+            "sends_to": ["Security operations"],
+        },
+        {
+            "rule": "ZT04",
+            "name": "ZT04 Admin rights given",
+            "state": "TRIGGERED",
+            "paused": False,
+            "schedule": "0 0/15 * * * ?",
+            "run_as": email(ME),
+            "owner": email(ME),
+            "sends_to": ["Security team"],
+        },
+        {
+            "rule": "ZT08",
+            "name": "ZT08 IP access list changed",
+            "state": "OK",
+            "paused": False,
+            "schedule": "0 0 * * * ?",
+            "run_as": email(ME),
+            "owner": email(ME),
+            "sends_to": ["Security team", email("aisha.r")],
+        },
+    ],
+    "notes": {},
+}
+
+# Cost: this month and last month, list price in USD. Tag key "agency" first.
+COST_KEYS = ["agency", "project", "cost_centre"]
+cost_rows = []
+
+
+def cost(month, product, agency, project, kind, item, owner, amount):
+    cost_rows.append(
+        {
+            "month": month,
+            "product": product,
+            "tags": {"agency": agency, "project": project, "cost_centre": None},
+            "kind": kind,
+            "item": item,
+            "owner": owner,
+            "cost": amount,
+        }
+    )
+
+
+for month, f in (("2026-10", 1.0), ("2026-09", 1.27)):
+    cost(month, "JOBS", "Agency A", "permits", "Job", "permits_daily_load", "etl-sp", round(310 * f, 2))
+    cost(month, "JOBS", "Agency A", "housing", "Job", "housing_refresh", "etl-sp", round(134 * f, 2))
+    cost(month, "SQL", "Agency A", "bi", "SQL warehouse", "BI Warehouse", email("raj.t"), round(76 * f, 2))
+    cost(month, "SQL", "Agency B", "reports", "SQL warehouse", "Reports Warehouse", email("lina.b"), round(198 * f, 2))
+    cost(month, "ALL_PURPOSE", "Agency B", "analytics", "Cluster", "analytics-shared", email("lina.b"), round(112 * f, 2))
+    cost(month, "MODEL_SERVING", "Agency C", "assistant", "Serving endpoint", "agency-c-assistant", "ml-sp", round(35 * f, 2))
+    cost(month, "APPS", "Agency C", "portal", "App", "agency-c-portal", email("hana.l"), round(62 * f, 2))
+    cost(month, "JOBS", "Agency C", "intake", "Job", "intake_pipeline", "etl-sp", round(90 * f, 2))
+    cost(month, "JOBS", None, None, "Job", "nightly_refresh", "etl-sp", round(96 * f, 2))
+    cost(month, "ALL_PURPOSE", None, None, "Cluster", "adhoc-analysis", email("kumar.n"), round(54 * f, 2))
+    cost(month, "SQL", None, None, "SQL warehouse", "Starter Warehouse", email("dev.k"), round(41 * f, 2))
+    cost(
+        month, "INTERACTIVE", None, None, "Notebook", "/Users/omar.g@agency-a.example/scratch", email("omar.g"), round(19 * f, 2)
+    )
+    cost(month, "APPS", None, None, "App", "report-builder", email("mei.c"), round(8 * f, 2))
+    cost(month, "MODEL_SERVING", None, None, "Serving endpoint", "score_model", "ml-sp", round(5 * f, 2))
+cost_section = {
+    "workspace_id": str(WS_IDS["agency-a-prod"]),
+    "tag_keys": COST_KEYS,
+    "months": ["2026-10", "2026-09"],
+    "currency": "USD",
+    "rows": cost_rows,
     "notes": {},
 }
 
@@ -1594,8 +1869,25 @@ data = {
     "base_time": BASE_TIME,
     "workspace_name": "agency-a-prod",
     "other_workspaces": ["agency-a-dev", "agency-b-prod"],
-    "calls": {"me": 8, "identity": 22, "compute": 9, "jobs": 31, "secrets": 12, "ai": 24, "settings": 16, "uc": 72},
+    "calls": {
+        "me": 8,
+        "identity": 22,
+        "compute": 9,
+        "jobs": 31,
+        "secrets": 12,
+        "ai": 24,
+        "settings": 16,
+        "uc": 72,
+        "zerotrust": 5,
+        "cost": 2,
+    },
     "workspace_ids": {str(v): k for k, v in WS_IDS.items()},
+    # Notification destinations for "Send alert". Names and types only, never the address.
+    "destinations": [
+        {"id": "dest-secops", "name": "Security operations", "type": "EMAIL"},
+        {"id": "dest-security", "name": "Security team", "type": "EMAIL"},
+        {"id": "dest-platform", "name": "Platform team", "type": "SLACK"},
+    ],
     "sections": {
         "me": me,
         "identity": {"service_principals": service_principals, "groups": groups_out, "users": users},
@@ -1605,6 +1897,8 @@ data = {
         "ai": ai,
         "settings": settings,
         "uc": uc,
+        "zerotrust": zero_trust,
+        "cost": cost_section,
     },
     "uc_detail": uc_detail,
 }

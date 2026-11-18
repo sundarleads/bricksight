@@ -1,0 +1,11 @@
+# Bricksight app packages, exact versions (see spec/bricksight-v1.md).
+# These are not installed on Databricks. scripts/vendor_packages.py puts them in app/vendor,
+# and the deploy uploads them with the app. So the deploy and the app need no internet.
+databricks-sdk==0.152.0
+fastapi==0.142.4
+starlette==1.8.0
+pydantic==2.14.1
+uvicorn==0.54.0
+# The SDK needs google-auth. 2.47.0 is the newest version that does not need cryptography.
+# cryptography has a 14 MB file, and Databricks Apps does not accept a file larger than 10 MB.
+google-auth==2.47.0

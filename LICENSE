@@ -1,44 +1,52 @@
-Bricksight: Workspace Admin Kit
+Bricksight: One screen for the workspace admin
+
 Copyright (c) 2026 Yougasundar Panneer Selvam. All rights reserved.
 
-Author: Yougasundar Panneer Selvam ("the Author").
+Owner and author: Yougasundar Panneer Selvam ("the Owner").
 
-1. Rights of the Author
+1. Ownership
 
-   The Author keeps all rights, title and interest in this software and its
-   documentation ("the Software"). The Author can use, copy, change, publish,
-   distribute and licence the Software for any purpose, without limit.
+   The Owner owns all rights, title and interest in this software, its
+   documentation, its designs and its name ("the Software"). This does not
+   include the third-party parts that the NOTICE file lists.
 
-2. Licence to Kyndryl
+2. No licence is given
 
-   The Author gives Kyndryl, Inc. and its affiliates ("Kyndryl") a
-   non-exclusive, non-transferable, royalty-free licence to use, copy and change
-   the Software, only:
+   This file gives no licence and no other right in the Software to any
+   person or organisation. This includes any employer, client, partner or
+   contractor of the Owner.
 
-   a. on the Databricks platform, and
-   b. to deliver Kyndryl services, including deployment in the Databricks
-      workspaces of Kyndryl clients as part of those services.
+   Without written permission from the Owner, you must not use, copy,
+   change, merge, publish, distribute, sublicense, sell, deploy or host the
+   Software, or make a work that is based on it, in full or in part.
 
-3. Limits
+3. Written permission
 
-   Without written permission from the Author, Kyndryl must not:
+   Only a separate written agreement, signed by the Owner, can give
+   permission. The agreement must name the person or organisation, the
+   purpose and the period. These do not give permission:
 
-   a. use the Software outside the Databricks platform;
-   b. sell the Software, or distribute it as a product on its own;
-   c. give a sublicence, except to a Kyndryl client to use the Software in its
-      own Databricks workspaces as part of Kyndryl services;
-   d. remove this notice or the name of the Author.
-
-   Any other person needs written permission from the Author to use the Software.
+   a. access to this repository or to a copy of the Software;
+   b. a demonstration, a presentation or a video of the Software;
+   c. use of the Software by the Owner to deliver a service.
 
 4. Third-party parts
 
-   The Software uses open-source packages. Each package has its own licence.
-   See app/requirements.txt and frontend/package.json.
+   Some parts of the Software come from other owners. The NOTICE file lists
+   them. The licences of those owners apply to those parts. This file does
+   not change those licences.
 
 5. No warranty
 
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
    IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-   PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT IS THE AUTHOR LIABLE FOR
-   ANY CLAIM, DAMAGES OR OTHER LIABILITY THAT COMES FROM THE SOFTWARE OR ITS USE.
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT IS THE OWNER LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY THAT COMES FROM THE SOFTWARE OR
+   ITS USE.
+
+6. Notices
+
+   You must not remove or change this file, the NOTICE file or the name of
+   the Owner.
+
+Contact for permission: Yougasundar Panneer Selvam, sundarleads@gmail.com

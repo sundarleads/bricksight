@@ -466,7 +466,7 @@ def test_uc_reads_as_the_user_and_never_copies_secret_values(monkeypatch, ctx):
         "prod.ai.k",
     )
     assert p["base_url"] == "https://x.example" and p["targets"] == ["gpt-5"]
-    assert out["gateway"]["models"] is None and "scopes" in out["notes"]["gateway_models"]
+    assert out["gateway"]["models"] is None and "no ai-gateway scope" in out["notes"]["gateway_models"]
     assert out["read_as"] == "a@agency-a.example" and out["workspace_id"] == 111
 
 
@@ -595,5 +595,5 @@ def test_reason_drops_request_id_and_config():
         "Config: host=https://dbc-1.cloud.databricks.com, account_id=594cef13"
     )
     text = reason_for(err)
-    assert text.endswith("required scopes: unity-catalog")
+    assert text.startswith("Your user token has no unity-catalog scope. Ask a workspace admin")
     assert "ReqId" not in text and "host=" not in text and "account_id" not in text

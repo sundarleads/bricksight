@@ -1,5 +1,5 @@
 # Laptop only. Not deployed.
--r app/requirements.txt
+-r requirements-app.txt
 httpx==0.28.1
 PyYAML==6.0.3
 pytest==9.1.1

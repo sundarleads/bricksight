@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import time
 
-SECTIONS = ["me", "identity", "compute", "jobs", "secrets", "ai", "settings", "uc"]
+SECTIONS = ["me", "identity", "compute", "jobs", "secrets", "ai", "settings", "uc", "zerotrust", "cost"]
 
 
 def _wait(client, refresh_id: str, timeout: float = 10.0) -> dict:
@@ -50,7 +50,7 @@ def test_refresh_reads_all_sections(client):
     assert status["percent"] == 100
     assert [s["name"] for s in status["sections"]] == SECTIONS
     assert all(s["state"] == "done" for s in status["sections"])
-    assert status["calls_done"] == status["calls_planned"] == 194
+    assert status["calls_done"] == status["calls_planned"] == 201
 
 
 def test_cache_is_used_without_force(client):

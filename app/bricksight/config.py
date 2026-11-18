@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -33,6 +34,10 @@ class Settings:
     workspace_names: tuple[tuple[str, str], ...]
     # SQL warehouse for Unity Catalog reads that the API cannot do for apps. Empty: off.
     uc_sql_warehouse_id: str = ""
+    # Tag keys for the Cost tab, in order. The first key is the agency key. At most 3.
+    cost_tag_keys: tuple[str, ...] = ("agency", "project", "cost_centre")
+    # Sample data mode only, for tests: section to the kind of failure, for example {"cost": "grant"}.
+    mock_fail: tuple[tuple[str, str], ...] = ()
 
 
 def _optional(name: str) -> str:
@@ -66,12 +71,28 @@ def _names(raw: str) -> tuple[tuple[str, str], ...]:
     return tuple((str(k).strip(), str(v).strip()) for k, v in items.items() if str(k).strip().isdigit() and str(v).strip())
 
 
+_TAG_KEY = re.compile(r"^[A-Za-z0-9_.:@+ -]{1,64}$")
+MAX_TAG_KEYS = 3
+
+
+def _tag_keys(raw: str) -> tuple[str, ...]:
+    """Read COST_TAG_KEYS, for example "agency,project". Bad keys are left out. Empty: the defaults."""
+    keys = [k.strip() for k in (raw or "").split(",") if _TAG_KEY.match(k.strip())]
+    return tuple(dict.fromkeys(keys))[:MAX_TAG_KEYS] or ("agency", "project", "cost_centre")
+
+
+def _fails(raw: str) -> tuple[tuple[str, str], ...]:
+    """Read MOCK_FAIL, for example "identity:admin,cost:grant". Used with sample data only."""
+    pairs = [part.split(":", 1) for part in (raw or "").split(",") if ":" in part]
+    return tuple((k.strip(), v.strip()) for k, v in pairs if k.strip() and v.strip())
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings(
         use_mock_data=_flag("USE_MOCK_DATA"),
         cache_seconds=int(os.environ.get("CACHE_SECONDS", "60")),
-        brand_label=os.environ.get("BRAND_LABEL", "Kyndryl accelerator for Databricks"),
+        brand_label=os.environ.get("BRAND_LABEL", "Accelerator for Databricks"),
         serverless_interactive_id=_optional("SERVERLESS_INTERACTIVE_ID"),
         serverless_automated_id=_optional("SERVERLESS_AUTOMATED_ID"),
         dev_user_email=os.environ.get("DEV_USER_EMAIL", "").strip(),
@@ -81,4 +102,6 @@ def get_settings() -> Settings:
         workspace_label=_optional("WORKSPACE_LABEL"),
         workspace_names=_names(os.environ.get("WORKSPACE_NAMES", "")),
         uc_sql_warehouse_id=_optional("UC_SQL_WAREHOUSE_ID"),
+        cost_tag_keys=_tag_keys(_optional("COST_TAG_KEYS")),
+        mock_fail=_fails(os.environ.get("MOCK_FAIL", "")) if _flag("USE_MOCK_DATA") else (),
     )

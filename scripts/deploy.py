@@ -49,12 +49,14 @@ def ask_yes(question: str, auto: bool) -> bool:
     return input(f"  {question} [y/N] ").strip().lower() in {"y", "yes"}
 
 
-def run(cmd: list[str], capture: bool = False) -> str:
+def run(cmd: list[str], capture: bool = False, stop: bool = True) -> str | None:
     """Run a command. Show its output live, unless `capture` returns it as data."""
     say("  $ " + " ".join(cmd))
     # Fixed argument list from this script, no shell.
     result = subprocess.run(cmd, cwd=ROOT, capture_output=capture, text=True, check=False)  # noqa: S603
     if result.returncode != 0:
+        if not stop:
+            return None
         if capture:
             say((result.stdout or "") + (result.stderr or ""))
         sys.exit(f"Stopped: the command failed (exit code {result.returncode}). Fix the error above, then run this script again.")
@@ -89,7 +91,7 @@ def cli_version(text: str) -> tuple[int, int, int] | None:
 def check_cli() -> None:
     try:
         cmd = ["databricks", "--version"]  # The CLI on PATH.
-        out = subprocess.run(cmd, capture_output=True, text=True, check=False).stdout  # noqa: S603, S607
+        out = subprocess.run(cmd, capture_output=True, text=True, check=False).stdout  # noqa: S603
     except FileNotFoundError:
         sys.exit("Stopped: the Databricks CLI is not installed. See docs/setup.md.")
     found = cli_version(out)
@@ -309,6 +311,11 @@ def main() -> None:
     parser.add_argument("--usage-policy-id", default="", help="Serverless usage policy for the app compute (cost tags)")
     parser.add_argument("--yes", action="store_true", help="Answer yes to all questions (for a pipeline)")
     parser.add_argument("--force-build", action="store_true", help="Build the front end even if it is up to date")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="No internet on this laptop: use the front end build and app/vendor as they are, build nothing",
+    )
     args = parser.parse_args()
 
     w = WorkspaceClient(profile=args.profile)
@@ -319,27 +326,40 @@ def main() -> None:
     check_cli()
     step(1, "Build the front end (only if the page changed)")
     reason = "you asked for it" if args.force_build else build_needed()
-    if reason:
+    if args.offline:
+        if not (ROOT / "app" / "static" / "index.html").exists():
+            sys.exit("Stopped: --offline needs the front end build in app/static. Copy it from the release folder.")
+        say("  Not built (--offline): the app/static build is used as it is.")
+    elif reason:
         say(f"  Building, because {reason}.")
         run(["bash", "scripts/build_frontend.sh"])
     else:
         say("  Not needed: the last build is up to date.")
-    step(2, "Check that you are a workspace admin")
+    step(2, "Put the Python packages in app/vendor (only if the lock changed)")
+    if (ROOT / "app" / "requirements.txt").exists():
+        sys.exit("Stopped: app/requirements.txt makes Databricks install packages from the internet. Delete it.")
+    if run([sys.executable, "scripts/vendor_packages.py", "--check"], capture=True, stop=False) is not None:
+        say("  Not needed: app/vendor is up to date.")
+    elif args.offline:
+        sys.exit("Stopped: app/vendor is missing or old, and --offline gets no packages. Copy it from the release folder.")
+    else:
+        run([sys.executable, "scripts/vendor_packages.py"])
+    step(3, "Check that you are a workspace admin")
     me = check_admin(w)
-    step(3, f"Make the admin folder {ADMIN_FOLDER} and check who can open it")
+    step(4, f"Make the admin folder {ADMIN_FOLDER} and check who can open it")
     admin_folder(w, me, args.yes)
-    step(4, "Values for this workspace")
+    step(5, "Values for this workspace")
     try:
         current_id = w.get_workspace_id()
     except Exception:  # noqa: BLE001 - the ID is only for the workspace names
         current_id = None
     workspace_values(args.target, args, w.config.host, current_id, w)
-    step(5, "Validate, deploy and start the app")
+    step(6, "Validate, deploy and start the app")
     plan = json.loads(run([*bundle, "validate", "--strict", "--output", "json", *flags], capture=True))
     app_name = plan["resources"]["apps"][APP_KEY]["name"]
     run([*bundle, "deploy", *flags])
     run([*bundle, "run", APP_KEY, *flags])
-    step(6, "Give the app its read rights")
+    step(7, "Give the app its read rights")
     add_app_to_admins(w, app_name, args.yes)
 
 

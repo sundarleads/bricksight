@@ -1,4 +1,6 @@
 # Python lint and format rules.
+# app/vendor is third-party code.
+extend-exclude = ["app/vendor"]
 line-length = 130
 target-version = "py311"
 src = ["app", "tests", "scripts"]

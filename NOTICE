@@ -1,0 +1,23 @@
+Bricksight
+Copyright (c) 2026 Yougasundar Panneer Selvam. All rights reserved.
+
+This file lists the third-party parts of Bricksight. Each part has its own
+owner and its own licence. The LICENSE file does not apply to these parts.
+
+Included in this repository
+---------------------------
+None.
+
+Used, but not included
+----------------------
+These parts are installed or downloaded when you build, deploy or run
+the software:
+- The Python packages in app/requirements.txt and requirements-dev.txt.
+- The npm packages in frontend/package.json. The build puts their code in
+  app/static, with the IBM Plex fonts (SIL Open Font License 1.1).
+
+Trademarks
+----------
+Databricks and Unity Catalog are trademarks of Databricks, Inc. Other
+names can be trademarks of their owners. This software is not a product of
+Databricks, Inc., and Databricks, Inc. does not endorse it.

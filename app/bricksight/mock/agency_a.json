@@ -13,7 +13,9 @@
   "secrets": 12,
   "ai": 24,
   "settings": 16,
-  "uc": 72
+  "uc": 72,
+  "zerotrust": 5,
+  "cost": 2
  },
  "workspace_ids": {
   "3141592653589793": "agency-a-prod",
@@ -21,6 +23,23 @@
   "1618033988749894": "agency-a-analytics",
   "1414213562373095": "agency-b-prod"
  },
+ "destinations": [
+  {
+   "id": "dest-secops",
+   "name": "Security operations",
+   "type": "EMAIL"
+  },
+  {
+   "id": "dest-security",
+   "name": "Security team",
+   "type": "EMAIL"
+  },
+  {
+   "id": "dest-platform",
+   "name": "Platform team",
+   "type": "SLACK"
+  }
+ ],
  "sections": {
   "me": {
    "user_name": "alex.t@agency-a.example",
@@ -5696,6 +5715,718 @@
      }
     ]
    },
+   "notes": {}
+  },
+  "zerotrust": {
+   "workspace_id": "3141592653589793",
+   "rules": null,
+   "events": [
+    {
+     "rule": "ZT01",
+     "event_time": 1792005120000,
+     "user": "farah.p@agency-a.example",
+     "ip": "203.0.113.24",
+     "action": "login",
+     "detail": "Status 401"
+    },
+    {
+     "rule": "ZT01",
+     "event_time": 1792005059520,
+     "user": "farah.p@agency-a.example",
+     "ip": "203.0.113.24",
+     "action": "login",
+     "detail": "Status 401"
+    },
+    {
+     "rule": "ZT01",
+     "event_time": 1792004999040,
+     "user": "farah.p@agency-a.example",
+     "ip": "203.0.113.24",
+     "action": "login",
+     "detail": "Status 401"
+    },
+    {
+     "rule": "ZT01",
+     "event_time": 1791244800000,
+     "user": "omar.g@agency-a.example",
+     "ip": "198.51.100.7",
+     "action": "samlLogin",
+     "detail": "Status 403"
+    },
+    {
+     "rule": "ZT02",
+     "event_time": 1791901440000,
+     "user": "hana.l@agency-a.example",
+     "ip": "203.0.113.88",
+     "action": "samlLogin",
+     "detail": null
+    },
+    {
+     "rule": "ZT02",
+     "event_time": 1791538560000,
+     "user": "lina.b@agency-a.example",
+     "ip": "198.51.100.42",
+     "action": "oidcBrowserLogin",
+     "detail": null
+    },
+    {
+     "rule": "ZT03",
+     "event_time": 1791944640000,
+     "user": "raj.t@agency-a.example",
+     "ip": "192.0.2.15",
+     "action": "generateDbToken",
+     "detail": "Expires 2027-01-12"
+    },
+    {
+     "rule": "ZT03",
+     "event_time": 1791745920000,
+     "user": "dev.k@agency-a.example",
+     "ip": "192.0.2.31",
+     "action": "generateDbToken",
+     "detail": "No expiry"
+    },
+    {
+     "rule": "ZT03",
+     "event_time": 1790985600000,
+     "user": "mei.c@agency-a.example",
+     "ip": "192.0.2.15",
+     "action": "generateDbToken",
+     "detail": "Expires 2026-12-01"
+    },
+    {
+     "rule": "ZT04",
+     "event_time": 1791840960000,
+     "user": "alex.t@agency-a.example",
+     "ip": "192.0.2.10",
+     "action": "addPrincipalToGroup",
+     "detail": "tan.k@agency-a.example"
+    },
+    {
+     "rule": "ZT05",
+     "event_time": 1791979200000,
+     "user": "alex.t@agency-a.example",
+     "ip": "192.0.2.10",
+     "action": "updatePermissions",
+     "detail": "prod.sales"
+    },
+    {
+     "rule": "ZT05",
+     "event_time": 1791866880000,
+     "user": "mei.c@agency-a.example",
+     "ip": "192.0.2.10",
+     "action": "updatePermissions",
+     "detail": "prod"
+    },
+    {
+     "rule": "ZT05",
+     "event_time": 1791754560000,
+     "user": "alex.t@agency-a.example",
+     "ip": "192.0.2.10",
+     "action": "updatePermissions",
+     "detail": "dev.sandbox"
+    },
+    {
+     "rule": "ZT05",
+     "event_time": 1791642240000,
+     "user": "mei.c@agency-a.example",
+     "ip": "192.0.2.10",
+     "action": "updatePermissions",
+     "detail": "prod.finance"
+    },
+    {
+     "rule": "ZT05",
+     "event_time": 1791529920000,
+     "user": "alex.t@agency-a.example",
+     "ip": "192.0.2.10",
+     "action": "updatePermissions",
+     "detail": "archive_2024"
+    },
+    {
+     "rule": "ZT06",
+     "event_time": 1790640000000,
+     "user": "kumar.n@agency-a.example",
+     "ip": "192.0.2.77",
+     "action": "downloadQueryResult",
+     "detail": "csv"
+    },
+    {
+     "rule": "ZT07",
+     "event_time": 1790467200000,
+     "user": "etl-runner-sp",
+     "ip": "203.0.113.200",
+     "action": "tokenLogin",
+     "detail": null
+    }
+   ],
+   "logins": [
+    {
+     "user": "aisha.r@agency-a.example",
+     "last_login_time": 1791996480000
+    },
+    {
+     "user": "ben.t@agency-a.example",
+     "last_login_time": 1791910080000
+    },
+    {
+     "user": "dev.k@agency-a.example",
+     "last_login_time": 1791737280000
+    },
+    {
+     "user": "alex.t@agency-a.example",
+     "last_login_time": 1791650880000
+    },
+    {
+     "user": "farah.p@agency-a.example",
+     "last_login_time": 1791564480000
+    },
+    {
+     "user": "gopal.s@agency-a.example",
+     "last_login_time": 1791478080000
+    },
+    {
+     "user": "hana.l@agency-a.example",
+     "last_login_time": 1791391680000
+    },
+    {
+     "user": "ivan.m@agency-a.example",
+     "last_login_time": 1791305280000
+    },
+    {
+     "user": "jia.h@agency-a.example",
+     "last_login_time": 1791218880000
+    },
+    {
+     "user": "kumar.n@agency-a.example",
+     "last_login_time": 1791132480000
+    },
+    {
+     "user": "lina.b@agency-a.example",
+     "last_login_time": 1791046080000
+    },
+    {
+     "user": "mei.c@agency-a.example",
+     "last_login_time": 1790959680000
+    },
+    {
+     "user": "nadia.d@agency-a.example",
+     "last_login_time": 1790873280000
+    },
+    {
+     "user": "omar.g@agency-a.example",
+     "last_login_time": 1790786880000
+    },
+    {
+     "user": "priya.y@agency-a.example",
+     "last_login_time": 1790700480000
+    },
+    {
+     "user": "qi.r@agency-a.example",
+     "last_login_time": 1790614080000
+    },
+    {
+     "user": "raj.t@agency-a.example",
+     "last_login_time": 1790527680000
+    },
+    {
+     "user": "tan.k@agency-a.example",
+     "last_login_time": 1790354880000
+    },
+    {
+     "user": "vik.s@agency-a.example",
+     "last_login_time": 1791910080000
+    },
+    {
+     "user": "wei.l@agency-a.example",
+     "last_login_time": 1791823680000
+    },
+    {
+     "user": "yusuf.h@agency-a.example",
+     "last_login_time": 1791650880000
+    },
+    {
+     "user": "zara.n@agency-a.example",
+     "last_login_time": 1791564480000
+    },
+    {
+     "user": "amir.b@agency-a.example",
+     "last_login_time": 1791478080000
+    },
+    {
+     "user": "chandra.d@agency-a.example",
+     "last_login_time": 1791305280000
+    },
+    {
+     "user": "dina.g@agency-a.example",
+     "last_login_time": 1791218880000
+    },
+    {
+     "user": "eric.y@agency-a.example",
+     "last_login_time": 1791132480000
+    },
+    {
+     "user": "fiona.r@agency-a.example",
+     "last_login_time": 1791046080000
+    },
+    {
+     "user": "guo.t@agency-a.example",
+     "last_login_time": 1790959680000
+    },
+    {
+     "user": "hari.w@agency-a.example",
+     "last_login_time": 1790873280000
+    },
+    {
+     "user": "irene.k@agency-a.example",
+     "last_login_time": 1790786880000
+    },
+    {
+     "user": "jon.p@agency-a.example",
+     "last_login_time": 1790700480000
+    },
+    {
+     "user": "kai.s@agency-a.example",
+     "last_login_time": 1790614080000
+    },
+    {
+     "user": "leo.l@agency-a.example",
+     "last_login_time": 1790527680000
+    },
+    {
+     "user": "maya.m@agency-a.example",
+     "last_login_time": 1790441280000
+    },
+    {
+     "user": "nur.h@agency-a.example",
+     "last_login_time": 1790354880000
+    },
+    {
+     "user": "oscar.n@agency-a.example",
+     "last_login_time": 1791996480000
+    },
+    {
+     "user": "paul.b@agency-a.example",
+     "last_login_time": 1791910080000
+    }
+   ],
+   "alerts": [
+    {
+     "rule": "ZT01",
+     "name": "ZT01 Failed logins",
+     "state": "TRIGGERED",
+     "paused": false,
+     "schedule": "0 0/15 * * * ?",
+     "run_as": "alex.t@agency-a.example",
+     "owner": "alex.t@agency-a.example",
+     "sends_to": [
+      "Security operations"
+     ]
+    },
+    {
+     "rule": "ZT04",
+     "name": "ZT04 Admin rights given",
+     "state": "TRIGGERED",
+     "paused": false,
+     "schedule": "0 0/15 * * * ?",
+     "run_as": "alex.t@agency-a.example",
+     "owner": "alex.t@agency-a.example",
+     "sends_to": [
+      "Security team"
+     ]
+    },
+    {
+     "rule": "ZT08",
+     "name": "ZT08 IP access list changed",
+     "state": "OK",
+     "paused": false,
+     "schedule": "0 0 * * * ?",
+     "run_as": "alex.t@agency-a.example",
+     "owner": "alex.t@agency-a.example",
+     "sends_to": [
+      "Security team",
+      "aisha.r@agency-a.example"
+     ]
+    }
+   ],
+   "notes": {}
+  },
+  "cost": {
+   "workspace_id": "3141592653589793",
+   "tag_keys": [
+    "agency",
+    "project",
+    "cost_centre"
+   ],
+   "months": [
+    "2026-10",
+    "2026-09"
+   ],
+   "currency": "USD",
+   "rows": [
+    {
+     "month": "2026-10",
+     "product": "JOBS",
+     "tags": {
+      "agency": "Agency A",
+      "project": "permits",
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "permits_daily_load",
+     "owner": "etl-sp",
+     "cost": 310.0
+    },
+    {
+     "month": "2026-10",
+     "product": "JOBS",
+     "tags": {
+      "agency": "Agency A",
+      "project": "housing",
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "housing_refresh",
+     "owner": "etl-sp",
+     "cost": 134.0
+    },
+    {
+     "month": "2026-10",
+     "product": "SQL",
+     "tags": {
+      "agency": "Agency A",
+      "project": "bi",
+      "cost_centre": null
+     },
+     "kind": "SQL warehouse",
+     "item": "BI Warehouse",
+     "owner": "raj.t@agency-a.example",
+     "cost": 76.0
+    },
+    {
+     "month": "2026-10",
+     "product": "SQL",
+     "tags": {
+      "agency": "Agency B",
+      "project": "reports",
+      "cost_centre": null
+     },
+     "kind": "SQL warehouse",
+     "item": "Reports Warehouse",
+     "owner": "lina.b@agency-a.example",
+     "cost": 198.0
+    },
+    {
+     "month": "2026-10",
+     "product": "ALL_PURPOSE",
+     "tags": {
+      "agency": "Agency B",
+      "project": "analytics",
+      "cost_centre": null
+     },
+     "kind": "Cluster",
+     "item": "analytics-shared",
+     "owner": "lina.b@agency-a.example",
+     "cost": 112.0
+    },
+    {
+     "month": "2026-10",
+     "product": "MODEL_SERVING",
+     "tags": {
+      "agency": "Agency C",
+      "project": "assistant",
+      "cost_centre": null
+     },
+     "kind": "Serving endpoint",
+     "item": "agency-c-assistant",
+     "owner": "ml-sp",
+     "cost": 35.0
+    },
+    {
+     "month": "2026-10",
+     "product": "APPS",
+     "tags": {
+      "agency": "Agency C",
+      "project": "portal",
+      "cost_centre": null
+     },
+     "kind": "App",
+     "item": "agency-c-portal",
+     "owner": "hana.l@agency-a.example",
+     "cost": 62.0
+    },
+    {
+     "month": "2026-10",
+     "product": "JOBS",
+     "tags": {
+      "agency": "Agency C",
+      "project": "intake",
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "intake_pipeline",
+     "owner": "etl-sp",
+     "cost": 90.0
+    },
+    {
+     "month": "2026-10",
+     "product": "JOBS",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "nightly_refresh",
+     "owner": "etl-sp",
+     "cost": 96.0
+    },
+    {
+     "month": "2026-10",
+     "product": "ALL_PURPOSE",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Cluster",
+     "item": "adhoc-analysis",
+     "owner": "kumar.n@agency-a.example",
+     "cost": 54.0
+    },
+    {
+     "month": "2026-10",
+     "product": "SQL",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "SQL warehouse",
+     "item": "Starter Warehouse",
+     "owner": "dev.k@agency-a.example",
+     "cost": 41.0
+    },
+    {
+     "month": "2026-10",
+     "product": "INTERACTIVE",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Notebook",
+     "item": "/Users/omar.g@agency-a.example/scratch",
+     "owner": "omar.g@agency-a.example",
+     "cost": 19.0
+    },
+    {
+     "month": "2026-10",
+     "product": "APPS",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "App",
+     "item": "report-builder",
+     "owner": "mei.c@agency-a.example",
+     "cost": 8.0
+    },
+    {
+     "month": "2026-10",
+     "product": "MODEL_SERVING",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Serving endpoint",
+     "item": "score_model",
+     "owner": "ml-sp",
+     "cost": 5.0
+    },
+    {
+     "month": "2026-09",
+     "product": "JOBS",
+     "tags": {
+      "agency": "Agency A",
+      "project": "permits",
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "permits_daily_load",
+     "owner": "etl-sp",
+     "cost": 393.7
+    },
+    {
+     "month": "2026-09",
+     "product": "JOBS",
+     "tags": {
+      "agency": "Agency A",
+      "project": "housing",
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "housing_refresh",
+     "owner": "etl-sp",
+     "cost": 170.18
+    },
+    {
+     "month": "2026-09",
+     "product": "SQL",
+     "tags": {
+      "agency": "Agency A",
+      "project": "bi",
+      "cost_centre": null
+     },
+     "kind": "SQL warehouse",
+     "item": "BI Warehouse",
+     "owner": "raj.t@agency-a.example",
+     "cost": 96.52
+    },
+    {
+     "month": "2026-09",
+     "product": "SQL",
+     "tags": {
+      "agency": "Agency B",
+      "project": "reports",
+      "cost_centre": null
+     },
+     "kind": "SQL warehouse",
+     "item": "Reports Warehouse",
+     "owner": "lina.b@agency-a.example",
+     "cost": 251.46
+    },
+    {
+     "month": "2026-09",
+     "product": "ALL_PURPOSE",
+     "tags": {
+      "agency": "Agency B",
+      "project": "analytics",
+      "cost_centre": null
+     },
+     "kind": "Cluster",
+     "item": "analytics-shared",
+     "owner": "lina.b@agency-a.example",
+     "cost": 142.24
+    },
+    {
+     "month": "2026-09",
+     "product": "MODEL_SERVING",
+     "tags": {
+      "agency": "Agency C",
+      "project": "assistant",
+      "cost_centre": null
+     },
+     "kind": "Serving endpoint",
+     "item": "agency-c-assistant",
+     "owner": "ml-sp",
+     "cost": 44.45
+    },
+    {
+     "month": "2026-09",
+     "product": "APPS",
+     "tags": {
+      "agency": "Agency C",
+      "project": "portal",
+      "cost_centre": null
+     },
+     "kind": "App",
+     "item": "agency-c-portal",
+     "owner": "hana.l@agency-a.example",
+     "cost": 78.74
+    },
+    {
+     "month": "2026-09",
+     "product": "JOBS",
+     "tags": {
+      "agency": "Agency C",
+      "project": "intake",
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "intake_pipeline",
+     "owner": "etl-sp",
+     "cost": 114.3
+    },
+    {
+     "month": "2026-09",
+     "product": "JOBS",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Job",
+     "item": "nightly_refresh",
+     "owner": "etl-sp",
+     "cost": 121.92
+    },
+    {
+     "month": "2026-09",
+     "product": "ALL_PURPOSE",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Cluster",
+     "item": "adhoc-analysis",
+     "owner": "kumar.n@agency-a.example",
+     "cost": 68.58
+    },
+    {
+     "month": "2026-09",
+     "product": "SQL",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "SQL warehouse",
+     "item": "Starter Warehouse",
+     "owner": "dev.k@agency-a.example",
+     "cost": 52.07
+    },
+    {
+     "month": "2026-09",
+     "product": "INTERACTIVE",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Notebook",
+     "item": "/Users/omar.g@agency-a.example/scratch",
+     "owner": "omar.g@agency-a.example",
+     "cost": 24.13
+    },
+    {
+     "month": "2026-09",
+     "product": "APPS",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "App",
+     "item": "report-builder",
+     "owner": "mei.c@agency-a.example",
+     "cost": 10.16
+    },
+    {
+     "month": "2026-09",
+     "product": "MODEL_SERVING",
+     "tags": {
+      "agency": null,
+      "project": null,
+      "cost_centre": null
+     },
+     "kind": "Serving endpoint",
+     "item": "score_model",
+     "owner": "ml-sp",
+     "cost": 6.35
+    }
+   ],
    "notes": {}
   }
  },

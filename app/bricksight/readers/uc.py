@@ -11,7 +11,7 @@ from typing import Any
 from .. import uc_sql
 from ..client import get_client, user_client
 from ..progress import ReadContext
-from ..safe import as_text, try_part
+from ..safe import NO_CONSENT, as_text, try_part
 from .me import token_scopes
 
 SKIP_CATALOG_TYPES = {"SYSTEM_CATALOG"}
@@ -220,7 +220,7 @@ def read_uc(ctx: ReadContext, email: str | None) -> dict[str, Any]:
         # Laptop only: the CLI profile is the user.
         u = get_client()
     elif not token:
-        raise PermissionError("The app did not get your user token. Open the app again to give consent.")
+        raise PermissionError(NO_CONSENT)
     else:
         u = user_client(token)
     w = get_client()

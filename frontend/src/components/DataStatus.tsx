@@ -73,7 +73,7 @@ export function DataStatus({
       <p className="mt-1.5 text-xs text-muted">{line}</p>
       {!running && failed > 0 && (
         <p className="mt-1 text-xs text-bad">
-          {failed === 1 ? "1 section is" : `${failed} sections are`} not available. Hover on the row to see why.
+          {failed === 1 ? "1 section is" : `${failed} sections are`} not available. Open the tab to see why, and which access to ask for.
         </p>
       )}
       <div className="mb-1 mt-2 h-2 overflow-hidden rounded bg-grey-bg">

@@ -6,6 +6,8 @@
 
 bundle:
   name: bricksight
+  # The direct engine uses the Databricks API only. No Terraform download, so the deploy needs no internet.
+  engine: direct
 
 # One admin-only deploy folder, so every workspace admin can see and fix the deployment.
 workspace:
@@ -16,13 +18,16 @@ permissions:
   - group_name: admins
     level: CAN_MANAGE
 
-# app/static is the front end build. Git ignores it, so include it in the upload.
+# app/static is the front end build and app/vendor holds the Python packages.
+# Git ignores both, so include them in the upload. Databricks installs nothing.
 sync:
   include:
     - app/static/**
+    - app/vendor/**
   exclude:
     - frontend/**
     - tests/**
+    - "**/__pycache__/**"
 
 variables:
   app_name:
@@ -30,7 +35,7 @@ variables:
     default: bricksight-${workspace.current_user.domain_friendly_name}
   brand_label:
     description: "Text under the product name in the header"
-    default: "Kyndryl accelerator for Databricks"
+    default: "Accelerator for Databricks"
   use_mock_data:
     description: "true: show synthetic Agency A data. false: read the workspace"
     default: "false"
@@ -56,9 +61,12 @@ variables:
     description: "ID of 'Default automated compute' (jobs and pipelines). none: the tile asks for it"
     default: "none"
   uc_sql_warehouse_id:
-    description: "SQL warehouse ID for the Unity Catalog reads that apps cannot do through the API (spec 5.2). none: off. The deploy script asks for it, with this value as the default"
+    description: "SQL warehouse ID for the reads as the user: Unity Catalog (spec 5.2), Zero Trust and Cost. none: off. The deploy script asks for it, with this value as the default"
     # Default for the first workspace. Give another ID when the deploy script asks, or none.
     default: "a59984df2f4473d9"
+  cost_tag_keys:
+    description: "Tag keys for the Cost tab, separated by commas, at most 3. The first key is the agency key"
+    default: "agency,project,cost_centre"
   usage_policy_id:
     description: "Serverless usage policy for the app compute. Its tags (app = bricksight) go on each usage record in system.billing.usage, for cost tracking. The deploy script asks for it, with this value as the default"
     # Default for the first workspace. Give another ID when the deploy script asks. Needs CLI 0.283.0 or later.
@@ -82,7 +90,8 @@ resources:
         - sql # SQL warehouse reads (SELECT only) of system.information_schema
         - vector-search # AI Search indexes as the user
       config:
-        command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+        # main.py loads the packages from app/vendor and starts uvicorn on port 8000.
+        command: ["python", "main.py"]
         env:
           - name: BRAND_LABEL
             value: ${var.brand_label}
@@ -104,6 +113,8 @@ resources:
             value: ${var.workspace_names}
           - name: UC_SQL_WAREHOUSE_ID
             value: ${var.uc_sql_warehouse_id}
+          - name: COST_TAG_KEYS
+            value: ${var.cost_tag_keys}
       # Only the admins group can open the app (CAN_MANAGE from the top-level permissions).
 
 targets:

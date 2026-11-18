@@ -4,24 +4,39 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
 
-# Front end
+# Node
 node_modules/
-frontend/dist/
-app/static/
 
-# Databricks
+# Databricks and editors
 .databricks/
-
-# Local settings and secrets
-.env
-*.local
-
-# Operating system
+.vscode/
+.idea/
 .DS_Store
 
-# Client workspace list (see config/workspaces.example.yml)
-config/workspaces.yml
+# Secrets and local settings
+.env
+.env.*
+*.local
+*.pem
+**/.claude/settings.local.json
 
-# TypeScript build cache
+# Media (the final videos are kept in the presentation folder)
+*.mov
+*.mp4
+*.m4a
+*.wav
+
+# Test and check output
+tests/results/
+
+# Project
+frontend/dist/
+app/static/
+app/vendor/
+config/workspaces.yml
 *.tsbuildinfo

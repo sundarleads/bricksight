@@ -1,6 +1,6 @@
 // Shapes of the back end responses (spec section 7).
 
-export type SectionName = "me" | "identity" | "compute" | "jobs" | "secrets" | "ai" | "settings" | "uc";
+export type SectionName = "me" | "identity" | "compute" | "jobs" | "secrets" | "ai" | "settings" | "uc" | "zerotrust" | "cost";
 
 export interface Health {
   status: string;
@@ -264,6 +264,71 @@ export interface SectionData {
   settings?: SettingsData;
   uc?: UcData;
   ai?: AiData;
+  zerotrust?: ZeroTrustData;
+  cost?: CostData;
+}
+
+// Zero Trust. Read as the logged-in user from system.access.audit. Times are epoch milliseconds.
+export interface ZeroTrustRule {
+  id: string;
+  name: string;
+  level: "high" | "medium" | "low";
+  audience: string;
+  what: string;
+  fix: string;
+}
+
+export interface ZeroTrustEvent {
+  rule: string;
+  event_time: number | null;
+  user: string | null;
+  ip: string | null;
+  action: string | null;
+  detail: string | null;
+}
+
+export interface ZeroTrustAlert {
+  rule: string;
+  name: string;
+  state: string | null;
+  paused: boolean;
+  schedule: string | null;
+  run_as: string | null;
+  owner: string | null;
+  sends_to: string[];
+}
+
+export interface ZeroTrustData {
+  workspace_id: string;
+  rules: ZeroTrustRule[];
+  // Events of the last 30 days, at most 200 for each rule.
+  events: ZeroTrustEvent[];
+  // Users with a successful login in the last 90 days. null: not read.
+  logins: { user: string; last_login_time: number | null }[] | null;
+  // SQL alerts whose name starts with a rule ID. null: not read.
+  alerts: ZeroTrustAlert[] | null;
+  notes: Record<string, string>;
+}
+
+// Cost. Read as the logged-in user from system.billing. List price, no discounts.
+export interface CostRow {
+  month: string;
+  product: string;
+  tags: Record<string, string | null>;
+  kind: string;
+  item: string | null;
+  owner: string | null;
+  cost: number;
+}
+
+export interface CostData {
+  workspace_id: string;
+  tag_keys: string[];
+  // This month first, then last month (yyyy-MM).
+  months: string[];
+  currency: string;
+  rows: CostRow[];
+  notes: Record<string, string>;
 }
 
 // AI and apps. Read as the app service principal. Times are epoch milliseconds.
@@ -472,4 +537,30 @@ export interface UcVersion {
   created_time: number | null;
   run_id: string | null;
   comment: string | null;
+}
+
+// Send alert. Recipients are only active users and notification destinations of this workspace.
+export interface AlertRecipients {
+  users: string[];
+  destinations: { id: string; name: string; type: string }[];
+  notes: Record<string, string>;
+}
+
+export interface AlertTarget {
+  // A security check (SC-01 to SC-25) or a Zero Trust rule (ZT01 to ZT08).
+  check?: string;
+  rule?: string;
+  label: string;
+  value: string;
+  result: "fail" | "review" | "pass" | "na" | null;
+  // The Zero Trust rule that can keep watching, if any.
+  watch: string | null;
+  fix?: string;
+}
+
+export interface SendAlertResult {
+  id: string;
+  name: string;
+  mode: "once" | "watch";
+  sample: boolean;
 }

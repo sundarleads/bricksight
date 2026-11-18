@@ -1,6 +1,6 @@
 # Set up and deploy Bricksight
 
-Writing standard: ASD-STE100, British spelling. Full design: `spec/01_admin_kit_v1.md`.
+Writing standard: ASD-STE100, British spelling. What Bricksight does: [guide.md](guide.md). Full design: [spec/bricksight-v1.md](../spec/bricksight-v1.md).
 
 ## 1. What you need
 
@@ -11,10 +11,22 @@ Writing standard: ASD-STE100, British spelling. Full design: `spec/01_admin_kit_
 ## 2. Prepare the laptop (one time)
 
 ```bash
-cd ~/Documents/bricksight
+cd bricksight
 python3.11 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
+python scripts/vendor_packages.py
 ```
+
+The last command puts the Python packages of the app in `app/vendor`. It needs a package index one time: PyPI, or a mirror in `PIP_INDEX_URL`.
+
+### No internet at deploy and at run time
+
+- Databricks installs nothing. The app folder has no `requirements.txt`. The deploy uploads the packages in `app/vendor` with the app.
+- `app/vendor` has the Linux packages for Python 3.11. The packages that are the same on both CPU types are in one file, `common.zip`, so the deploy copies about 90 files only. The packages with compiled files are in `x86_64/` and `aarch64/`. The app uses only these packages.
+- The bundle uses the direct deployment engine, so the deploy downloads no Terraform.
+- The app calls only this workspace. The page loads only from the app.
+- On a laptop with no internet: copy the release folder, with `app/static` and `app/vendor` in it. Then deploy with `--offline`. The script builds nothing and stops if a part is missing.
+- To prove it on Linux: `./scripts/check_offline.sh` starts the app with no network and reads every section.
 
 ## 3. Deploy
 
@@ -28,14 +40,15 @@ python3.11 -m venv .venv
    python scripts/deploy.py --profile <profile>
    ```
 
-The default target is `prod` (app `bricksight`). Use `--target dev` only for a test copy (app `bricksight-dev`).
+The default target is `prod` (app `bricksight`). Use `--target dev` only for a test copy (app `bricksight-<user name>`). Use `--target demo` for a copy with sample data (app `bricksight-demo`).
 
 The script asks before each change. You can run it again at any time.
 
 | Step | What the script does |
 |---|---|
-| 1 | Checks the CLI version |
-| 2 | Builds the page, only when the source changed |
+| 0 | Checks the CLI version |
+| 1 | Builds the page, only when the source changed |
+| 2 | Puts the Python packages in `app/vendor`, only when `requirements-app.lock` changed |
 | 3 | Checks that you are a workspace admin |
 | 4 | Makes `/Workspace/Admins` if it is not there |
 | 5 | Asks for the workspace values (table below) and keeps them for this target |
@@ -62,13 +75,41 @@ python scripts/deploy.py --profile <profile> --yes \
   --uc-sql-warehouse-id <id or none> --usage-policy-id <id>
 ```
 
-## 4. First open
+## 4. System tables for Zero Trust and Cost (optional)
+
+The Zero Trust and Cost tabs read system tables as you, on the SQL warehouse of Bricksight (`UC_SQL_WAREHOUSE_ID`).
+
+1. Ask an account admin to make an account group, for example `bricksight-admins`, and to add the Bricksight admins to it. The workspace `admins` group cannot get Unity Catalog grants.
+2. Ask a metastore admin to run:
+   ```sql
+   GRANT USE CATALOG ON CATALOG system TO `bricksight-admins`;
+   GRANT USE SCHEMA, SELECT ON SCHEMA system.access TO `bricksight-admins`;
+   GRANT USE SCHEMA, SELECT ON SCHEMA system.billing TO `bricksight-admins`;
+   ```
+3. Check your access: open `scripts/system-tables-access-check.sql` in the SQL editor, on the Bricksight warehouse. Run Part 1 in one go. Run each query of Part 2 alone.
+4. Optional: set the tag keys for the Cost tab in `databricks.yml` (variable `cost_tag_keys`, default `agency,project,cost_centre`). The first key is the agency key.
+
+Note: these grants also show the rows of other workspaces in the tables. Bricksight shows this workspace only.
+
+### Zero Trust alerts (optional)
+
+The easy way: click the bell button of a Zero Trust check, or "Set alert" on a rule, and pick "Keep watching". To make an alert by hand:
+
+1. Open the file, for example `app/alerts/zero-trust/ZT01.sql`. Replace `<workspace_id>` with the workspace ID. The Zero Trust tab shows it at the bottom.
+2. In the workspace, open Alerts and make a new alert. Name: the rule ID and name from the file header, for example `ZT01 Failed logins`. The name must start with the rule ID.
+3. Query: the file. Condition: `hits` greater than 0. Schedule: every hour.
+4. Add the notification destination or the email of the audience, for example the security team.
+5. The owner (or the run-as identity) of the alert needs the grant on `system.access`.
+
+The Zero Trust tab shows the state of each alert and who gets it.
+
+## 5. First open
 
 1. Open the app URL that the script shows.
-2. Accept the consent screen. The app reads Unity Catalog and AI Search indexes as you.
+2. Accept the consent screen. The app reads Unity Catalog, AI Search indexes and the system tables as you.
 3. After a change to the user scopes, each user gives consent again.
 
-## 5. Workspace menu (optional)
+## 6. Workspace menu (optional)
 
 To switch between the Bricksight apps of your workspaces:
 
@@ -78,12 +119,12 @@ To switch between the Bricksight apps of your workspaces:
 
 The entry for the workspace you deploy to gives the workspace name on the page.
 
-## 6. Who can open the app
+## 7. Who can open the app
 
 - The bundle gives `admins` CAN MANAGE on the app and on the deploy folder. No other user or group gets access.
 - The app service principal must be in `admins`. The deploy script adds it.
 
-## 7. Run on the laptop
+## 8. Run on the laptop
 
 With sample data:
 
@@ -100,13 +141,26 @@ cd app && DATABRICKS_CONFIG_PROFILE=<profile> ../.venv/bin/uvicorn main:app --po
 
 Open http://localhost:8000. Stop with Ctrl+C.
 
-## 8. Check the code
+## 9. Check the code
 
 ```bash
 ./scripts/check.sh
 ```
 
-## 9. Problems and fixes
+Optional browser check of all screens, with full data and with no access (needs Playwright and Chromium):
+
+```bash
+python tests/ui/check_screens.py --shots tests/results/screens
+```
+
+Optional SQL tests on local Spark (needs Java):
+
+```bash
+.venv/bin/pip install pyspark==4.0.1
+.venv/bin/python -m pytest tests/sql -q
+```
+
+## 10. Problems and fixes
 
 | Problem | Fix |
 |---|---|
@@ -115,8 +169,14 @@ Open http://localhost:8000. Stop with Ctrl+C.
 | The first start shows "App is starting" for some minutes | Wait. The first start of an app takes some minutes |
 | Data is missing after a deploy that changed the scopes | The browser keeps an older sign-in. Open the app in a private window, or delete the site data of `databricksapps.com` in the browser settings |
 | The page shows the old version after a deploy | Reload with Cmd + Shift + R (Ctrl + Shift + R on Windows) |
+| Zero Trust or Cost shows "No access to system..." | Ask a metastore admin for the grants in section 4 |
+| Zero Trust or Cost shows "the SQL warehouse of Bricksight is not set" | Run the deploy script again and give the SQL warehouse ID |
+| A tab shows "you cannot see this data" | The screen gives the reason, the access that the tab needs, and who can give it. After the change, click Refresh |
+| The app does not start: "app/vendor has no packages" | Run `python scripts/vendor_packages.py`, then deploy again |
+| The deploy says that a file is larger than 10 MB | Databricks Apps does not accept it. Do not add a package with a large file to `requirements-app.txt` |
+| To change a package version | Change `requirements-app.txt`, run `python scripts/vendor_packages.py --update-lock`, run `./scripts/check.sh`, then deploy |
 
-## 10. Remove
+## 11. Remove
 
 ```bash
 databricks bundle destroy --profile <profile>

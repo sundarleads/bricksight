@@ -1,4 +1,5 @@
 // Settings tab: workspace settings, grouped into small tabs above one settings table.
+import { sentence } from "@/lib/needs";
 import { useState, type ReactNode } from "react";
 import { Note, PALETTES } from "@/components/explorer/Explorer";
 import { Badge } from "@/components/ui/badge";
@@ -173,7 +174,7 @@ export function SettingsTab({ settings }: { settings: SettingsData }) {
         <div className="mt-4">
           <Box title="Global init scripts">
             {notes.scripts ? (
-              <p className="px-3.5 py-3 text-sm text-muted">Not available: {notes.scripts}.</p>
+              <p className="px-3.5 py-3 text-sm text-muted">Not available: {sentence(notes.scripts)}</p>
             ) : scripts.length === 0 ? (
               <p className="px-3.5 py-3 text-sm text-muted">No global init scripts.</p>
             ) : (
@@ -203,7 +204,7 @@ export function SettingsTab({ settings }: { settings: SettingsData }) {
         <div className="mt-4">
           <Box title="IP access lists">
             {notes.ip ? (
-              <p className="px-3.5 py-3 text-sm text-muted">Not available: {notes.ip}.</p>
+              <p className="px-3.5 py-3 text-sm text-muted">Not available: {sentence(notes.ip)}</p>
             ) : ip.length === 0 ? (
               <p className="px-3.5 py-3 text-sm text-muted">No IP access lists. Any network address can reach the workspace.</p>
             ) : (
